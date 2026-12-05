@@ -431,19 +431,6 @@ main, .foot { position: relative; z-index: 1; }
 .story-text p:last-child { font-family: var(--serif); font-style: italic; font-size: 1.7rem; line-height: 1.2; color: var(--rose); }
 .reasons { margin-top: 2.6rem; }
 .reasons .h3 { margin-top: 0.7rem; }
-.clients-label { margin: 3.4rem 0 1.4rem; }
-
-/* Clientes */
-.clients { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
-.client { grid-column: span 2; display: flex; flex-direction: column; padding: 1.8rem 1.8rem 1.5rem; min-height: 230px; }
-.client-name { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 2.8vw, 2.5rem); line-height: 1.02; letter-spacing: -0.01em; color: var(--ink); margin-top: 0.8rem; }
-.client-place { font-size: 0.95rem; color: var(--ink-muted); margin-top: 0.45rem; }
-.client-link { margin-top: auto; padding-top: 1.1rem; border-top: 1px solid var(--paper-line); display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; }
-.client-place { margin-bottom: 1.6rem; }
-.client-handle { font-weight: 800; font-size: 0.92rem; color: var(--ink); overflow-wrap: anywhere; }
-.client-cta { font-family: var(--label); font-weight: 700; font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rose-ink); white-space: nowrap; }
-.client-cta .arrow { display: inline-block; transition: transform 0.3s var(--ease); }
-.client:hover .client-cta .arrow { transform: translate(3px, -3px); }
 
 .logos { margin-top: 3.5rem; position: relative; z-index: 2; }
 .logo-marquee { margin-top: 1.4rem; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
@@ -458,8 +445,7 @@ main, .foot { position: relative; z-index: 1; }
 .testi figcaption { display: flex; align-items: center; gap: 0.8rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .testi img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(243, 185, 203, 0.7); }
 .testi-initials { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(243, 185, 203, 0.16); border: 2px solid rgba(243, 185, 203, 0.7); font-family: var(--label); font-weight: 700; font-size: 0.8rem; color: var(--rose-soft); flex-shrink: 0; }
-.testi--pending { border: 1px dashed rgba(217, 165, 122, 0.8); }
-.testi--pending blockquote { color: var(--gold); font-size: 1.1rem; }
+.testi-result { height: 2rem; display: flex; align-items: center; }
 .testi-name { font-weight: 800; font-size: 0.94rem; }
 .testi-role { font-family: var(--label); font-weight: 600; font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin-top: 3px; }
 
@@ -533,9 +519,6 @@ main, .foot { position: relative; z-index: 1; }
   .grid3, .grid2, .compare, .split, .channels { grid-template-columns: 1fr; }
   .story { grid-template-columns: 1fr; gap: 2rem; }
   .story .photo { min-height: 0; height: 300px; }
-  .clients { grid-template-columns: 1fr 1fr; }
-  .client { grid-column: span 1; }
-  .client:last-child { grid-column: 1 / -1; }
   .case-panel { grid-template-columns: 1fr; min-height: 0; order: 2; }
   .case-right { order: -1; border-bottom: 1px solid var(--line); }
   .case-left { border-right: none; }
@@ -576,8 +559,6 @@ main, .foot { position: relative; z-index: 1; }
   .ribbon-item { font-size: 1.25rem; }
   .split .photo { height: 240px; }
   .closing { flex-direction: column; align-items: flex-start; gap: 0.2rem; padding: 1.5rem; font-size: 1rem; }
-  .clients { grid-template-columns: 1fr; }
-  .client { min-height: 0; }
   .story .photo { height: 240px; }
   .case-tabs { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; mask-image: linear-gradient(90deg, #000 86%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); }
   .case-tabs::-webkit-scrollbar { display: none; }

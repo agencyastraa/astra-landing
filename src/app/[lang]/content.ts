@@ -236,13 +236,6 @@ const es = {
       { t: "Tu cliente está cerca.", d: "Los anuncios se concentran en la zona desde donde alguien puede llegar a tu negocio." },
       { t: "El mensaje decide la venta.", d: "Trabajamos el anuncio y también lo que pasa cuando te escriben." },
     ],
-    clientsLabel: "Spas y salones con los que trabajamos hoy",
-    cta: "Ver en Instagram",
-    clients: [
-      { name: "Cool Fashion Salon", type: "Salón de belleza", place: "Aurora, Illinois", handle: "cool_fashion_salon" },
-      { name: "Restoration Spa 360", type: "Spa", place: "Saint Cloud, Florida", handle: "restorationspa360" },
-      { name: "Onyx and Oak Spa", type: "Spa", place: "Round Rock, Texas", handle: "onyxandoak.spa" },
-    ],
   },
   testimonials: {
     label: "Testimonios",
@@ -250,11 +243,11 @@ const es = {
     t2: "nuestros clientes.",
     list: [
       {
-        quote: "Aquí va el testimonio de Daniela, con sus palabras y su foto.",
+        quote: "Agenda de consultas llena con publicidad en Instagram y Facebook.",
         photo: "",
         name: "Daniela Rebollo",
         role: "Nutrióloga · Programa Reconecta · México",
-        pending: true,
+        result: "Resultado",
       },
       {
         quote: "Antes de Astra invertíamos $10K al mes sin saber qué funcionaba. En 60 días pasamos el millón de dólares de ingresos mensuales. Solo la claridad ya valió la pena.",
@@ -552,13 +545,6 @@ const en: Dict = {
       { t: "Your client is nearby.", d: "Ads are concentrated in the area people can actually reach your business from." },
       { t: "The message decides the sale.", d: "We work on the ad and also on what happens when they message you." },
     ],
-    clientsLabel: "Spas and salons we work with today",
-    cta: "View on Instagram",
-    clients: [
-      { name: "Cool Fashion Salon", type: "Hair salon", place: "Aurora, Illinois", handle: "cool_fashion_salon" },
-      { name: "Restoration Spa 360", type: "Spa", place: "Saint Cloud, Florida", handle: "restorationspa360" },
-      { name: "Onyx and Oak Spa", type: "Spa", place: "Round Rock, Texas", handle: "onyxandoak.spa" },
-    ],
   },
   testimonials: {
     label: "Testimonials",
@@ -566,11 +552,11 @@ const en: Dict = {
     t2: "clients say.",
     list: [
       {
-        quote: "Daniela's testimonial goes here, in her own words and with her photo.",
+        quote: "Consultation calendar fully booked through Instagram and Facebook ads.",
         photo: "",
         name: "Daniela Rebollo",
         role: "Nutritionist · Reconecta program · Mexico",
-        pending: true,
+        result: "Result",
       },
       {
         quote: "Before Astra, we were spending $10K a month with no idea what was working. Within 60 days we crossed $1M in monthly revenue. The clarity alone was worth it.",

@@ -47,8 +47,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
   const problemIcons = ["target", "chat", "chart"] as const;
   const channelIcons = ["chat", "search"] as const;
   const stepIcons = ["search", "layout", "rocket", "loop"] as const;
-  // Un testimonio marcado como pendiente no se publica hasta tener el texto y la foto reales
-  const testimonials = d.testimonials.list.filter((t) => !("pending" in t && t.pending));
+  const testimonials = d.testimonials.list;
   const stepPhotos = ["facial", "salon-chairs", "towel-tulips", "nails"] as const;
 
   return (
@@ -194,32 +193,6 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
                 </article>
               ))}
             </div>
-            <div className="eyebrow clients-label" data-reveal>
-              {d.services.clientsLabel}
-            </div>
-            <div className="clients">
-              {d.services.clients.map((c, i) => (
-                <a
-                  className="card card-hover client"
-                  key={c.handle}
-                  href={`https://www.instagram.com/${c.handle}/`}
-                  target="_blank"
-                  rel="noopener"
-                  data-reveal
-                  style={{ transitionDelay: `${i * 80}ms` }}
-                >
-                  <span className="mono-k">{c.type}</span>
-                  <span className="client-name">{c.name}</span>
-                  <span className="client-place">{c.place}</span>
-                  <span className="client-link">
-                    <span className="client-handle">@{c.handle}</span>
-                    <span className="client-cta">
-                      {d.services.cta} <span className="arrow">↗</span>
-                    </span>
-                  </span>
-                </a>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -229,8 +202,9 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
             <Head n="04" label={d.testimonials.label} t1={d.testimonials.t1} t2={d.testimonials.t2} />
             <div className={testimonials.length === 2 ? "grid2" : "grid3"}>
               {testimonials.map((t, i) => (
-                <figure className={"pending" in t && t.pending ? "card testi testi--pending" : "card testi"} key={t.name} data-reveal style={{ transitionDelay: `${i * 90}ms` }}>
-                  <div className="quote-mark">&ldquo;</div>
+                <figure className="card testi" key={t.name} data-reveal style={{ transitionDelay: `${i * 90}ms` }}>
+                  {/* Sin comillas cuando es un resultado contado por Astra y no una frase del cliente */}
+                  {"result" in t && t.result ? <div className="mono-k accent testi-result">{t.result}</div> : <div className="quote-mark">&ldquo;</div>}
                   <blockquote>{t.quote}</blockquote>
                   <figcaption>
                     {t.photo ? (
