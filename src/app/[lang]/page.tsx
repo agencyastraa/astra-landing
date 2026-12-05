@@ -227,7 +227,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         {/* WHY */}
         <section className="sec sec--paper sec--blush" id="why" data-act="why">
           <div className="wrap">
-            <Head n="05" label={d.why.label} t1={d.why.t1} t2={d.why.t2} />
+            <Head n="05" label={d.why.label} t1={d.why.t1} t2={d.why.t2} sub={d.why.sub} />
             <div className="compare" data-reveal>
               <div className="compare-col compare-other">
                 <div className="compare-head mono-k">{d.why.other}</div>

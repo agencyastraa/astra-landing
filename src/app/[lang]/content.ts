@@ -13,7 +13,7 @@ const es = {
     description:
       "Publicidad en Meta y Google para spas, med spas, salones, dentistas y negocios de servicios. Citas nuevas todos los días con clientes de tu zona.",
   },
-  wa: "Hola, vengo de la web de Astra y quiero una auditoría gratuita de mi publicidad.",
+  wa: "Hola, vengo de la web de Astra y quiero conversar sobre la publicidad de mi negocio.",
   nav: {
     links: [
       { id: "cases", label: "Casos" },
@@ -115,7 +115,7 @@ const es = {
         bigNum: "Agenda llena",
         bigLabel: "Consultas agendadas con publicidad en Instagram y Facebook",
         metrics: [
-          { val: "Guía", key: "Gratuita, para captar interesadas" },
+          { val: "Guía", key: "En PDF, para captar interesadas" },
           { val: "Llamada", key: "Agendada desde la página de venta" },
         ],
         rows: [
@@ -267,14 +267,16 @@ const es = {
     label: "Por qué Astra",
     t1: "No todas las agencias",
     t2: "son iguales.",
+    sub: "La mayoría te entrega mensajes y ahí termina su trabajo. El nuestro termina cuando ese mensaje se convierte en una cita y en una venta.",
     other: "Otras agencias",
     astra: "Astra Agency",
     rows: [
-      ["Un junior que no conoces maneja tu cuenta", "Quien arma tu plan maneja tu cuenta"],
-      ["Reportes llenos de clics e impresiones", "Ves cuántos clientes llegan y cuánto cuesta cada uno"],
-      ["La cuenta queda a su nombre", "Tu cuenta, a tu nombre, siempre"],
-      ["Meses de prueba antes de ver algo", "Primeros resultados en 30 días"],
-      ["El mismo anuncio para todos sus clientes", "Anuncios para tu servicio y tu zona"],
+      ["Montan los anuncios y se olvidan de ti", "Revisamos tu cuenta cada semana y hablamos contigo por WhatsApp"],
+      ["Les importa traerte mensajes, no tus ventas", "Medimos citas agendadas y ventas, no mensajes"],
+      ["No te ayudan con la atención al cliente", "Trabajamos contigo las respuestas para que el mensaje termine en cita"],
+      ["No trabajan con tu calendario", "Anunciamos según los espacios que quieres llenar en tu agenda"],
+      ["Te hacen gastar más de lo que facturas", "Comparamos cada semana lo que inviertes con lo que facturas"],
+      ["La cuenta publicitaria queda a su nombre", "Tu cuenta y tus datos, a tu nombre, siempre"],
     ],
   },
   start: {
@@ -303,7 +305,7 @@ const es = {
     ],
   },
   cta: {
-    label: "Auditoría gratuita",
+    label: "Antes que nada, conversemos",
     t1: "Llena tu agenda con",
     t2: "clientes de tu zona.",
     sub: "Escríbenos por WhatsApp. Revisamos tu negocio y tu publicidad, y te decimos qué haríamos. Sin presión.",
@@ -322,7 +324,7 @@ const en: Dict = {
     description:
       "Meta and Google ads for spas, med spas, salons, dentists and service businesses. New bookings every day from people in your area.",
   },
-  wa: "Hi, I came from Astra's website and I'd like a free audit of my ads.",
+  wa: "Hi, I came from Astra's website and I'd like to talk about ads for my business.",
   nav: {
     links: [
       { id: "cases", label: "Results" },
@@ -424,7 +426,7 @@ const en: Dict = {
         bigNum: "Fully booked",
         bigLabel: "Consultations booked through Instagram and Facebook ads",
         metrics: [
-          { val: "Guide", key: "Free, to capture interested women" },
+          { val: "Guide", key: "A PDF, to capture interested women" },
           { val: "Call", key: "Booked from the sales page" },
         ],
         rows: [
@@ -576,14 +578,16 @@ const en: Dict = {
     label: "Why Astra",
     t1: "Not all agencies",
     t2: "are the same.",
+    sub: "Most agencies hand you messages and call it done. Our job is done when that message becomes a booking and a sale.",
     other: "Other agencies",
     astra: "Astra Agency",
     rows: [
-      ["A junior you never met runs your account", "The strategist who builds your plan runs your account"],
-      ["Reports full of clicks and impressions", "You see how many clients come in and what each one costs"],
-      ["They own your ad account", "Your account, your name, always"],
-      ["Months of \"testing\" before anything moves", "First results within 30 days"],
-      ["The same ad for every client", "Ads built for your service and your area"],
+      ["They set up the ads and forget about you", "We review your account every week and talk with you on WhatsApp"],
+      ["They care about sending you messages, not your sales", "We measure booked appointments and sales, not messages"],
+      ["They don't help with your customer service", "We work on the replies with you so the message ends in a booking"],
+      ["They don't work with your calendar", "We advertise around the slots you want to fill on your calendar"],
+      ["They make you spend more than you bill", "Every week we compare what you invest with what you bill"],
+      ["The ad account stays in their name", "Your account and your data, in your name, always"],
     ],
   },
   start: {
@@ -612,7 +616,7 @@ const en: Dict = {
     ],
   },
   cta: {
-    label: "Free audit",
+    label: "First, let's talk",
     t1: "Fill your calendar with",
     t2: "clients from your area.",
     sub: "Message us on WhatsApp. We'll look at your business and your ads, and tell you exactly what we'd do. No pressure.",
