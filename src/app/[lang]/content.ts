@@ -243,7 +243,7 @@ const es = {
     t2: "nuestros clientes.",
     list: [
       {
-        quote: "Por primera vez en dos años tuve la agenda llena tres meses seguidos.",
+        quote: "Es la primera vez que tengo 3 meses consecutivos con agenda llena de consultas.",
         photo: "/testimonial-daniela.jpg",
         name: "Daniela Rebollo",
         role: "Nutrióloga · Programa Reconecta · México",
@@ -553,7 +553,7 @@ const en: Dict = {
     t2: "clients say.",
     list: [
       {
-        quote: "For the first time in two years, my calendar was fully booked three months in a row.",
+        quote: "It's the first time I've had 3 months in a row with a fully booked consultation calendar.",
         photo: "/testimonial-daniela.jpg",
         name: "Daniela Rebollo",
         role: "Nutritionist · Reconecta program · Mexico",
