@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-/* Fondo vivo estilo Plan 7: resplandor rojo que cambia según la sección,
-   estrellas con parpadeo, revelado de elementos al entrar en pantalla
+/* Fondo vivo: resplandor rosa que cambia según la sección,
+   partículas suaves con parpadeo, revelado de elementos al entrar en pantalla
    y barra de progreso de lectura. */
 export default function Ambient() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -50,20 +50,20 @@ export default function Ambient() {
     const c = canvas.current!;
     const ctx = c.getContext("2d")!;
     let raf = 0;
-    let stars: { x: number; y: number; r: number; p: number; s: number; red: boolean }[] = [];
+    let stars: { x: number; y: number; r: number; p: number; s: number; tone: number }[] = [];
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       c.width = window.innerWidth * dpr;
       c.height = window.innerHeight * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round((window.innerWidth * window.innerHeight) / 9000);
+      const n = Math.round((window.innerWidth * window.innerHeight) / 11000);
       stars = Array.from({ length: n }, () => ({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
-        r: Math.random() * 1.2 + 0.2,
+        r: Math.random() * 1.5 + 0.3,
         p: Math.random() * Math.PI * 2,
         s: Math.random() * 0.015 + 0.004,
-        red: Math.random() < 0.12,
+        tone: Math.random(),
       }));
     };
     resize();
@@ -81,7 +81,7 @@ export default function Ambient() {
         const a = 0.25 + Math.sin(st.p) * 0.25 + 0.2;
         ctx.beginPath();
         ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-        ctx.fillStyle = st.red ? `rgba(241,42,41,${a})` : `rgba(250,249,248,${a * 0.8})`;
+        ctx.fillStyle = st.tone < 0.3 ? `rgba(243,185,203,${a})` : st.tone < 0.42 ? `rgba(217,165,122,${a * 0.9})` : `rgba(255,246,243,${a * 0.7})`;
         ctx.fill();
       }
       raf = requestAnimationFrame(draw);

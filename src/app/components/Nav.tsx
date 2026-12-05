@@ -62,7 +62,7 @@ export default function Nav({ lang, links, cta, menu, wa, switchLabel }: Props) 
             <span className={lang === "en" ? "on" : ""}>EN</span>
             <span className="sr-only">{switchLabel}</span>
           </a>
-          <a className="btn btn-red btn-sm nav-cta" href={wa} target="_blank" rel="noopener">
+          <a className="btn btn-rose btn-sm nav-cta" href={wa} target="_blank" rel="noopener">
             {cta}
           </a>
           <button className="burger" aria-label={menu} aria-expanded={open} onClick={() => setOpen(!open)}>

@@ -1,19 +1,31 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Montserrat, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "../globals.css";
 import { dictionaries, hasLocale, locales } from "./content";
 
-const display = Montserrat({
-  weight: ["400", "500", "600", "700", "800", "900"],
-  subsets: ["latin"],
-  variable: "--font-display",
+// Fuentes servidas desde el propio sitio (archivos en src/app/fonts, licencia OFL).
+const serif = localFont({
+  src: [
+    { path: "../fonts/cormorant-garamond-latin-wght-normal.woff2", weight: "300 700", style: "normal" },
+    { path: "../fonts/cormorant-garamond-latin-wght-italic.woff2", weight: "300 700", style: "italic" },
+  ],
+  variable: "--font-serif",
+  display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  weight: ["400", "500", "700"],
-  subsets: ["latin"],
-  variable: "--font-mono",
+const sans = localFont({
+  src: "../fonts/nunito-latin-wght-normal.woff2",
+  weight: "200 1000",
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const label = localFont({
+  src: "../fonts/montserrat-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--font-label",
+  display: "swap",
 });
 
 export function generateStaticParams() {
@@ -41,7 +53,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   return (
-    <html lang={lang} data-act="hero" className={`${display.variable} ${mono.variable}`}>
+    <html lang={lang} data-act="hero" className={`${serif.variable} ${sans.variable} ${label.variable}`}>
       <body>{children}</body>
     </html>
   );

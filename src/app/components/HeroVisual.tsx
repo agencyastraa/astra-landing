@@ -71,7 +71,8 @@ export default function HeroVisual({ m }: { m: Mock }) {
             <div className="phone-body">
               <div className="ad-card">
                 <div className="ad-img">
-                  <span className="orb orb-in" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/photos/spa-oil.jpg" alt="" />
                 </div>
                 <span className="ln ln-w80" />
                 <span className="ln ln-w50" />

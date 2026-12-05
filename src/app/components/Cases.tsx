@@ -2,19 +2,23 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-type Case = {
+export type Case = {
   tab: string;
   industry: string;
   client: string;
   tag: string;
   before: string;
+  did?: string[];
   bigNum: string;
   bigLabel: string;
-  metrics: { val: string; key: string }[];
-  rows: { k: string; v: string }[];
+  // pending: el dato todavía no está confirmado. Se muestra como etiqueta
+  // visible para que no llegue a producción sin la cifra real.
+  metrics: { val: string; key: string; pending?: boolean }[];
+  rows: { k: string; v: string; pending?: boolean }[];
+  source?: string;
 };
 
-type Labels = { situation: string; before: string; results: string };
+type Labels = { situation: string; before: string; did: string; results: string; pending: string };
 
 export default function Cases({ cases, labels }: { cases: Case[]; labels: Labels }) {
   const [active, setActive] = useState(0);
@@ -36,10 +40,13 @@ export default function Cases({ cases, labels }: { cases: Case[]; labels: Labels
     setActive(i);
   };
 
+  const Pending = () => <span className="pending">{labels.pending}</span>;
+
   return (
     <div
       className="cases"
       data-reveal
+      style={{ ["--tabs" as string]: cases.length }}
       onMouseEnter={() => setPaused(true)}
       onTouchStart={(e) => {
         setPaused(true);
@@ -63,22 +70,32 @@ export default function Cases({ cases, labels }: { cases: Case[]; labels: Labels
 
       <div className="case-panel" key={active}>
         <div className="case-left">
-          <div className="mono-k">{"// "}{labels.situation}</div>
+          <div className="mono-k">{labels.situation}</div>
           <div className="case-client">{c.client}</div>
           <div className="case-tag">{c.tag}</div>
           <div className="case-before">
             <div className="mono-k dim">{labels.before}</div>
             <p>{c.before}</p>
           </div>
+          {c.did && (
+            <div className="case-did">
+              <div className="mono-k dim">{labels.did}</div>
+              <ul>
+                {c.did.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
         <div className="case-right">
-          <div className="mono-k red">{"// "}{labels.results}</div>
+          <div className="mono-k accent">{labels.results}</div>
           <div className="case-big">{c.bigNum}</div>
           <div className="case-big-label">{c.bigLabel}</div>
           <div className="case-metrics">
             {c.metrics.map((m) => (
               <div key={m.key}>
-                <div className="case-metric-v">{m.val}</div>
+                <div className="case-metric-v">{m.pending ? <Pending /> : m.val}</div>
                 <div className="case-metric-k">{m.key}</div>
               </div>
             ))}
@@ -87,10 +104,11 @@ export default function Cases({ cases, labels }: { cases: Case[]; labels: Labels
             {c.rows.map((r) => (
               <div className="case-row" key={r.k}>
                 <span>{r.k}</span>
-                <strong>{r.v}</strong>
+                {r.pending ? <Pending /> : <strong>{r.v}</strong>}
               </div>
             ))}
           </div>
+          {c.source && <p className="case-source">{c.source}</p>}
         </div>
       </div>
 

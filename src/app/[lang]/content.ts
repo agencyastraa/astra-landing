@@ -5,17 +5,7 @@ export const hasLocale = (l: string): l is Locale => (locales as readonly string
 const WA = "17863652119";
 export const waLink = (text: string) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 
-type Case = {
-  tab: string;
-  industry: string;
-  client: string;
-  tag: string;
-  before: string;
-  bigNum: string;
-  bigLabel: string;
-  metrics: { val: string; key: string }[];
-  rows: { k: string; v: string }[];
-};
+import type { Case } from "../components/Cases";
 
 const es = {
   meta: {
@@ -80,14 +70,89 @@ const es = {
     close: "Astra corrige las tres: a quién le llega el anuncio, qué pasa con cada mensaje y cuánto te cuesta cada cliente.",
   },
   cases: {
-    label: "Casos de éxito",
-    t1: "Negocios reales.",
-    t2: "Números reales.",
-    sub: "Resultados de clientes de Astra.",
+    label: "Casos",
+    t1: "Spas y salones reales.",
+    t2: "Números de su propia cuenta.",
+    sub: "Primero, negocios como el tuyo. Cada cifra sale del administrador de anuncios del cliente, con su periodo.",
     situation: "La situación",
-    before: "Antes de Astra",
+    before: "Punto de partida",
+    did: "Lo que hicimos",
     results: "Resultados",
+    pending: "Dato pendiente",
     list: [
+      {
+        tab: "Cool Fashion",
+        industry: "Salón de belleza",
+        client: "Cool Fashion Hair Salon",
+        tag: "Salón de belleza · Color y tratamientos capilares",
+        before:
+          "Cool Fashion nunca había hecho publicidad. La cuenta empezó desde cero: sin historial, sin públicos y sin saber qué servicio le interesaba más a la gente de su zona.",
+        did: [
+          "Campañas de mensajes por servicio: primero repolarización, después color.",
+          "Anuncios en español y en inglés para medir qué público responde.",
+          "Promoción de color para diciembre, activa desde el día 1.",
+        ],
+        bigNum: "130",
+        bigLabel: "Conversaciones iniciadas desde los anuncios en 8 semanas, con una cuenta que partió de cero",
+        metrics: [
+          { val: "$5.96", key: "Costo promedio por conversación" },
+          { val: "", key: "Ventas atribuidas a los anuncios", pending: true },
+        ],
+        rows: [
+          { k: "Inversión en anuncios", v: "$774" },
+          { k: "Periodo", v: "9 oct al 5 dic de 2026" },
+          { k: "Canal", v: "Instagram y Facebook" },
+        ],
+        source: "Fuente: administrador de anuncios de Meta, cuenta del cliente.",
+      },
+      {
+        tab: "Restoration",
+        industry: "Spa",
+        client: "Restoration Spa 360",
+        tag: "Spa · Florida central, Estados Unidos",
+        before:
+          "Restoration Spa 360 atiende a personas de las zonas que rodean el spa. El trabajo empezó por ahí: que los anuncios lleguen solo a quien de verdad puede ir.",
+        did: [
+          "Campañas de mensajes dirigidas por zona: Kissimmee, Harmony, Narcoossee y Lake Nona.",
+          "Respuesta automática a cada mensaje, para que nadie quede sin atender.",
+          "Revisión de anuncios para decidir qué se mantiene y qué se prueba.",
+        ],
+        bigNum: "4 zonas",
+        bigLabel: "Anuncios dirigidos solo a las zonas desde donde un cliente puede llegar al spa",
+        metrics: [
+          { val: "", key: "Conversaciones desde los anuncios", pending: true },
+          { val: "", key: "Ventas atribuidas a los anuncios", pending: true },
+        ],
+        rows: [
+          { k: "Zonas", v: "Kissimmee, Harmony, Narcoossee, Lake Nona" },
+          { k: "Periodo", v: "", pending: true },
+          { k: "Canal", v: "Instagram y Facebook" },
+        ],
+      },
+      {
+        tab: "Onyx and Oak",
+        industry: "Spa",
+        client: "Onyx and Oak Spa",
+        tag: "Spa · Round Rock, Texas",
+        before:
+          "Onyx and Oak ya invertía en anuncios con formulario y venía de dos meses de ventas bajas. La decisión fue cambiar el camino: que la persona interesada le escriba directo al spa, en vez de dejar sus datos y esperar una llamada.",
+        did: [
+          "Cambio de campañas de formulario a campañas de mensajes por WhatsApp.",
+          "Campaña nueva armada con los anuncios que mejor habían funcionado en la cuenta.",
+        ],
+        bigNum: "111",
+        bigLabel: "Conversaciones por WhatsApp en los primeros 12 días de la campaña nueva",
+        metrics: [
+          { val: "$4.26", key: "Costo por conversación" },
+          { val: "", key: "Ventas atribuidas a los anuncios", pending: true },
+        ],
+        rows: [
+          { k: "Inversión en anuncios", v: "$473" },
+          { k: "Periodo", v: "23 nov al 5 dic de 2026" },
+          { k: "Canal", v: "WhatsApp desde Instagram y Facebook" },
+        ],
+        source: "Fuente: administrador de anuncios de Meta, cuenta del cliente.",
+      },
       {
         tab: "IDACA",
         industry: "Diagnóstico médico",
@@ -124,82 +189,6 @@ const es = {
           { k: "Embudo", v: "Guía en PDF → llamada agendada" },
           { k: "Canal", v: "Instagram y Facebook" },
           { k: "Industria", v: "Salud y nutrición" },
-        ],
-      },
-      {
-        tab: "Brian Importa",
-        industry: "Servicios",
-        client: "Brian Importa",
-        tag: "Importación China → Venezuela · Puerta a puerta",
-        before:
-          "Brian Importa ya tenía campañas activas cuando llegó a Astra. El objetivo era que la publicidad trajera más ventas en todos sus servicios.",
-        bigNum: "+40%",
-        bigLabel: "Ventas en todos sus servicios, como mínimo",
-        metrics: [
-          { val: "+40%", key: "Aumento mínimo en ventas" },
-          { val: "Todos", key: "Los servicios que crecieron" },
-        ],
-        rows: [
-          { k: "Punto de partida", v: "Campañas ya activas" },
-          { k: "Servicio", v: "Importación puerta a puerta" },
-          { k: "Canal", v: "Instagram y Facebook" },
-        ],
-      },
-      {
-        tab: "Xcore.fit",
-        industry: "Software",
-        client: "Xcore.fit",
-        tag: "Software para gimnasios · 12 países",
-        before:
-          "Xcore.fit operaba en 12 países, pero casi todos sus clientes nuevos llegaban por referidos o por viajes del equipo de ventas. Crecía, pero dependía por completo del esfuerzo humano: si el equipo se detenía, se detenían las ventas.",
-        bigNum: "8–12",
-        bigLabel: "Gimnasios nuevos al mes, en varios países a la vez",
-        metrics: [
-          { val: "$5K", key: "Inversión mensual" },
-          { val: "12", key: "Países activos" },
-        ],
-        rows: [
-          { k: "Antes", v: "Referidos y viajes" },
-          { k: "Ahora", v: "Captación automática y calificación por chat" },
-          { k: "Modelo", v: "Suscripción mensual" },
-        ],
-      },
-      {
-        tab: "Tu Proyecto Fitness",
-        industry: "Gimnasios",
-        client: "Tu Proyecto Fitness",
-        tag: "Diseño de gimnasios · Alto valor · Latinoamérica",
-        before:
-          "Tu Proyecto Fitness tenía una oferta de alto valor, pero sus ventas dependían de referidos y del boca a boca. Ya había probado publicidad, pero los contactos que llegaban no estaban calificados y le hacían perder tiempo al equipo.",
-        bigNum: "38x",
-        bigLabel: "Retorno: $6K invertidos → $230K en ventas",
-        metrics: [
-          { val: "$200K+", key: "Valor de un solo cliente" },
-          { val: "2 meses", key: "Plazo" },
-        ],
-        rows: [
-          { k: "Inversión", v: "$6K en total" },
-          { k: "Canal", v: "Instagram y Facebook" },
-          { k: "Clave", v: "El diseño 3D como puerta de entrada" },
-        ],
-      },
-      {
-        tab: "OneTool",
-        industry: "Herramientas",
-        client: "OneTool",
-        tag: "Herramientas · Colombia",
-        before:
-          "OneTool hacía 25 pedidos al día y el costo por compra subía cada mes. El fundador manejaba los anuncios solo, sin saber qué funcionaba. Cada vez que subía el presupuesto, cada venta costaba más.",
-        bigNum: "70+",
-        bigLabel: "Pedidos diarios en 3.5 meses, desde 25",
-        metrics: [
-          { val: "50%", key: "Menos costo por venta" },
-          { val: "3.5 meses", key: "Plazo" },
-        ],
-        rows: [
-          { k: "Inversión", v: "$2,500 → $5,000 al mes" },
-          { k: "Ventas", v: "$4M → $8-9M COP por semana" },
-          { k: "Canal", v: "Instagram y Facebook" },
         ],
       },
     ] as Case[],
@@ -346,13 +335,88 @@ const en: Dict = {
   },
   cases: {
     label: "Results",
-    t1: "Real businesses.",
-    t2: "Real numbers.",
-    sub: "Results from Astra clients.",
+    t1: "Real spas and salons.",
+    t2: "Numbers from their own account.",
+    sub: "First, businesses like yours. Every figure comes from the client's ads manager, with its dates.",
     situation: "The situation",
-    before: "Before Astra",
+    before: "Starting point",
+    did: "What we did",
     results: "Results",
+    pending: "Pending data",
     list: [
+      {
+        tab: "Cool Fashion",
+        industry: "Hair salon",
+        client: "Cool Fashion Hair Salon",
+        tag: "Hair salon · Color and hair treatments",
+        before:
+          "Cool Fashion had never run ads. The account started from zero: no history, no audiences, and no idea which service people in the area cared about most.",
+        did: [
+          "Message campaigns by service: hair repolarization first, then color.",
+          "Ads in Spanish and in English to measure which audience responds.",
+          "December color promotion, live since day 1.",
+        ],
+        bigNum: "130",
+        bigLabel: "Conversations started from the ads in 8 weeks, on an account that began from zero",
+        metrics: [
+          { val: "$5.96", key: "Average cost per conversation" },
+          { val: "", key: "Sales attributed to the ads", pending: true },
+        ],
+        rows: [
+          { k: "Ad spend", v: "$774" },
+          { k: "Period", v: "Oct 9 to Dec 5, 2026" },
+          { k: "Channel", v: "Instagram and Facebook" },
+        ],
+        source: "Source: Meta ads manager, client's account.",
+      },
+      {
+        tab: "Restoration",
+        industry: "Spa",
+        client: "Restoration Spa 360",
+        tag: "Spa · Central Florida, United States",
+        before:
+          "Restoration Spa 360 serves people from the areas around the spa. The work started there: ads that only reach people who can actually get to it.",
+        did: [
+          "Message campaigns targeted by area: Kissimmee, Harmony, Narcoossee and Lake Nona.",
+          "Automatic reply to every message, so nobody is left unanswered.",
+          "Ad review to decide what stays and what gets tested next.",
+        ],
+        bigNum: "4 areas",
+        bigLabel: "Ads shown only in the areas a client can realistically come from",
+        metrics: [
+          { val: "", key: "Conversations from the ads", pending: true },
+          { val: "", key: "Sales attributed to the ads", pending: true },
+        ],
+        rows: [
+          { k: "Areas", v: "Kissimmee, Harmony, Narcoossee, Lake Nona" },
+          { k: "Period", v: "", pending: true },
+          { k: "Channel", v: "Instagram and Facebook" },
+        ],
+      },
+      {
+        tab: "Onyx and Oak",
+        industry: "Spa",
+        client: "Onyx and Oak Spa",
+        tag: "Spa · Round Rock, Texas",
+        before:
+          "Onyx and Oak was already running lead form ads and was coming off two months of low sales. The decision was to change the path: have interested people message the spa directly instead of leaving their details and waiting for a call.",
+        did: [
+          "Switched from lead form campaigns to WhatsApp message campaigns.",
+          "New campaign built from the ads that had performed best in the account.",
+        ],
+        bigNum: "111",
+        bigLabel: "WhatsApp conversations in the first 12 days of the new campaign",
+        metrics: [
+          { val: "$4.26", key: "Cost per conversation" },
+          { val: "", key: "Sales attributed to the ads", pending: true },
+        ],
+        rows: [
+          { k: "Ad spend", v: "$473" },
+          { k: "Period", v: "Nov 23 to Dec 5, 2026" },
+          { k: "Channel", v: "WhatsApp from Instagram and Facebook" },
+        ],
+        source: "Source: Meta ads manager, client's account.",
+      },
       {
         tab: "IDACA",
         industry: "Medical imaging",
@@ -389,82 +453,6 @@ const en: Dict = {
           { k: "Funnel", v: "PDF guide → booked call" },
           { k: "Channel", v: "Instagram and Facebook" },
           { k: "Industry", v: "Health and nutrition" },
-        ],
-      },
-      {
-        tab: "Brian Importa",
-        industry: "Services",
-        client: "Brian Importa",
-        tag: "China → Venezuela imports · Door to door",
-        before:
-          "Brian Importa already had campaigns running when they came to Astra. The goal was to make the ads bring in more sales across every service.",
-        bigNum: "+40%",
-        bigLabel: "Sales across all services, at minimum",
-        metrics: [
-          { val: "+40%", key: "Minimum sales increase" },
-          { val: "All", key: "Services that grew" },
-        ],
-        rows: [
-          { k: "Starting point", v: "Campaigns already running" },
-          { k: "Service", v: "Door-to-door imports" },
-          { k: "Channel", v: "Instagram and Facebook" },
-        ],
-      },
-      {
-        tab: "Xcore.fit",
-        industry: "Software",
-        client: "Xcore.fit",
-        tag: "Gym software · 12 countries",
-        before:
-          "Xcore.fit operated in 12 countries, but almost every new client came from a referral or a sales trip. Growth was real, but fully dependent on human effort: if the team stopped, sales stopped.",
-        bigNum: "8–12",
-        bigLabel: "New gyms a month, across several countries at once",
-        metrics: [
-          { val: "$5K", key: "Monthly ad spend" },
-          { val: "12", key: "Active countries" },
-        ],
-        rows: [
-          { k: "Before", v: "Referrals and travel" },
-          { k: "Now", v: "Automated lead flow and chat qualification" },
-          { k: "Model", v: "Monthly subscription" },
-        ],
-      },
-      {
-        tab: "Tu Proyecto Fitness",
-        industry: "Gyms",
-        client: "Tu Proyecto Fitness",
-        tag: "Gym design · High ticket · Latin America",
-        before:
-          "Tu Proyecto Fitness had a strong high-ticket offer, but sales ran on referrals and word of mouth. They had tried ads before, but the leads weren't qualified and wasted the team's time.",
-        bigNum: "38x",
-        bigLabel: "Return: $6K spent → $230K in sales",
-        metrics: [
-          { val: "$200K+", key: "Value of a single client" },
-          { val: "2 months", key: "Timeline" },
-        ],
-        rows: [
-          { k: "Ad spend", v: "$6K total" },
-          { k: "Channel", v: "Instagram and Facebook" },
-          { k: "Key", v: "3D design as the entry point" },
-        ],
-      },
-      {
-        tab: "OneTool",
-        industry: "Tools",
-        client: "OneTool",
-        tag: "Tools · Colombia",
-        before:
-          "OneTool was doing 25 orders a day and the cost per purchase kept rising every month. The founder ran the ads alone with no clarity on what worked. Every budget increase made each sale more expensive.",
-        bigNum: "70+",
-        bigLabel: "Daily orders in 3.5 months, up from 25",
-        metrics: [
-          { val: "50%", key: "Lower cost per sale" },
-          { val: "3.5 mo", key: "Timeline" },
-        ],
-        rows: [
-          { k: "Ad spend", v: "$2,500 → $5,000/mo" },
-          { k: "Sales", v: "$4M → $8-9M COP per week" },
-          { k: "Channel", v: "Instagram and Facebook" },
         ],
       },
     ],
