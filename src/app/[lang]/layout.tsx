@@ -7,24 +7,19 @@ import { dictionaries, hasLocale, locales } from "./content";
 // Fuentes servidas desde el propio sitio (archivos en src/app/fonts, licencia OFL).
 const serif = localFont({
   src: [
-    { path: "../fonts/cormorant-garamond-latin-wght-normal.woff2", weight: "300 700", style: "normal" },
-    { path: "../fonts/cormorant-garamond-latin-wght-italic.woff2", weight: "300 700", style: "italic" },
+    { path: "../fonts/bodoni-moda-latin-opsz-normal.woff2", weight: "400 900", style: "normal" },
+    { path: "../fonts/bodoni-moda-latin-opsz-italic.woff2", weight: "400 900", style: "italic" },
   ],
   variable: "--font-serif",
   display: "swap",
 });
 
 const sans = localFont({
-  src: "../fonts/nunito-latin-wght-normal.woff2",
-  weight: "200 1000",
+  src: [
+    { path: "../fonts/hanken-grotesk-latin-wght-normal.woff2", weight: "100 900", style: "normal" },
+    { path: "../fonts/hanken-grotesk-latin-wght-italic.woff2", weight: "100 900", style: "italic" },
+  ],
   variable: "--font-sans",
-  display: "swap",
-});
-
-const label = localFont({
-  src: "../fonts/montserrat-latin-wght-normal.woff2",
-  weight: "100 900",
-  variable: "--font-label",
   display: "swap",
 });
 
@@ -53,7 +48,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   return (
-    <html lang={lang} data-act="hero" className={`${serif.variable} ${sans.variable} ${label.variable}`}>
+    <html lang={lang} data-act="hero" className={`${serif.variable} ${sans.variable}`}>
       <body>{children}</body>
     </html>
   );
