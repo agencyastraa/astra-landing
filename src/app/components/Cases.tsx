@@ -24,13 +24,23 @@ export default function Cases({ cases, labels }: { cases: Case[]; labels: Labels
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const touch = useRef(0);
+  const tabs = useRef<HTMLDivElement>(null);
   const c = cases[active];
 
   const go = useCallback((dir: 1 | -1) => setActive((p) => (p + dir + cases.length) % cases.length), [cases.length]);
 
-  // Avance automático hasta que el visitante interactúa
+  // La pestaña activa siempre queda a la vista dentro de la fila de pestañas
   useEffect(() => {
-    if (paused) return;
+    const row = tabs.current;
+    const tab = row?.children[active] as HTMLElement | undefined;
+    if (!row || !tab || row.scrollWidth <= row.clientWidth) return;
+    row.scrollTo({ left: tab.offsetLeft - (row.clientWidth - tab.clientWidth) / 2, behavior: "smooth" });
+  }, [active]);
+
+  // Avance automático hasta que el visitante interactúa
+  // (en teléfono no avanza solo: el caso no cambia mientras se lee)
+  useEffect(() => {
+    if (paused || window.matchMedia("(max-width: 920px)").matches) return;
     const t = setTimeout(() => go(1), 7000);
     return () => clearTimeout(t);
   }, [active, paused, go]);
@@ -57,7 +67,7 @@ export default function Cases({ cases, labels }: { cases: Case[]; labels: Labels
         if (Math.abs(dx) > 50) go(dx > 0 ? 1 : -1);
       }}
     >
-      <div className="case-tabs" role="tablist">
+      <div className="case-tabs" role="tablist" ref={tabs}>
         {cases.map((cs, i) => (
           <button key={cs.tab} role="tab" aria-selected={active === i} className={active === i ? "case-tab on" : "case-tab"} onClick={() => pick(i)}>
             <span className="case-tab-n">0{i + 1}</span>
@@ -116,6 +126,9 @@ export default function Cases({ cases, labels }: { cases: Case[]; labels: Labels
         <button aria-label="Previous" onClick={() => (setPaused(true), go(-1))}>
           ←
         </button>
+        <span className="case-count">
+          {active + 1} / {cases.length}
+        </span>
         <div className="case-dots">
           {cases.map((_, i) => (
             <button key={i} aria-label={`${i + 1}`} className={active === i ? "on" : ""} onClick={() => pick(i)} />

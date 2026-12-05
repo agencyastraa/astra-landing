@@ -47,6 +47,8 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
   const problemIcons = ["target", "chat", "chart"] as const;
   const channelIcons = ["chat", "search"] as const;
   const stepIcons = ["search", "layout", "rocket", "loop"] as const;
+  // Un testimonio marcado como pendiente no se publica hasta tener el texto y la foto reales
+  const testimonials = d.testimonials.list.filter((t) => !("pending" in t && t.pending));
   const stepPhotos = ["facial", "salon-chairs", "towel-tulips", "nails"] as const;
 
   return (
@@ -219,8 +221,8 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         <section className="sec" id="testimonials" data-act="testimonials">
           <div className="wrap">
             <Head n="04" label={d.testimonials.label} t1={d.testimonials.t1} t2={d.testimonials.t2} />
-            <div className="grid3">
-              {d.testimonials.list.map((t, i) => (
+            <div className={testimonials.length === 2 ? "grid2" : "grid3"}>
+              {testimonials.map((t, i) => (
                 <figure className={"pending" in t && t.pending ? "card testi testi--pending" : "card testi"} key={t.name} data-reveal style={{ transitionDelay: `${i * 90}ms` }}>
                   <div className="quote-mark">&ldquo;</div>
                   <blockquote>{t.quote}</blockquote>
