@@ -225,16 +225,17 @@ const es = {
   services: {
     label: "Por qué servicios",
     t1: "Trabajamos con muchos negocios.",
-    t2: "Nos quedamos con los de servicios.",
+    t2: "Nos enamoramos de los de servicios.",
     story: [
-      "En cinco años hemos manejado publicidad para tiendas en línea, software, importadoras, centros médicos y consultas de nutrición. Aprendimos de todos.",
-      "Con el tiempo nos dimos cuenta de dónde disfrutamos más el trabajo: en los negocios de servicios. Un spa, un salón o un consultorio no necesita millones de vistas. Necesita la agenda llena con personas de su zona, y eso se puede ver todos los días.",
-      "Por eso hoy nos enfocamos en ellos.",
+      "En cinco años hemos anunciado tiendas en línea, software, importadoras y centros médicos. Aprendimos de todos. Pero hubo un tipo de negocio que nos cambió la forma de ver este trabajo.",
+      "En un spa, un salón o un consultorio, detrás de cada anuncio hay una persona que abre la puerta todas las mañanas, que conoce a sus clientes por su nombre y que vive de que la agenda esté llena. Ahí una cita nueva no es una métrica. Es la tranquilidad de saber que la semana está cubierta.",
+      "No hay reporte de clics que se compare con el mensaje de un cliente contándonos que ya no le quedan espacios.",
+      "Por eso elegimos trabajar con negocios como el tuyo.",
     ],
     reasons: [
-      { t: "El resultado se ve en la agenda.", d: "No medimos vistas ni clics. Medimos citas agendadas." },
-      { t: "Tu cliente está cerca.", d: "Los anuncios se concentran en la zona desde donde alguien puede llegar a tu negocio." },
-      { t: "El mensaje decide la venta.", d: "Trabajamos el anuncio y también lo que pasa cuando te escriben." },
+      { t: "Tu agenda es la medida.", d: "No celebramos vistas ni clics. Celebramos los días sin espacios libres." },
+      { t: "Tu cliente vive cerca.", d: "Anunciamos donde vive la gente que de verdad puede llegar a tu puerta." },
+      { t: "Cada mensaje es una persona.", d: "Te ayudamos a responder para que quien te escribe termine agendando." },
     ],
   },
   testimonials: {
@@ -535,16 +536,17 @@ const en: Dict = {
   services: {
     label: "Why services",
     t1: "We've worked with many businesses.",
-    t2: "We chose service businesses.",
+    t2: "We fell for service businesses.",
     story: [
-      "In five years we've run ads for online stores, software, importers, medical centers and nutrition practices. We learned from all of them.",
-      "Over time we noticed where we enjoy the work most: service businesses. A spa, a salon or a practice doesn't need millions of views. It needs a full calendar with people from its area, and you can see that every single day.",
-      "That's why we focus on them today.",
+      "In five years we've advertised online stores, software, importers and medical centers. We learned from all of them. But one kind of business changed how we see this work.",
+      "In a spa, a salon or a practice, behind every ad there's a person who opens the door every morning, knows their clients by name and lives on a full calendar. There, a new booking isn't a metric. It's the peace of mind of knowing the week is covered.",
+      "No click report compares to a message from a client telling us they have no openings left.",
+      "That's why we choose to work with businesses like yours.",
     ],
     reasons: [
-      { t: "The result shows up on the calendar.", d: "We don't measure views or clicks. We measure booked appointments." },
-      { t: "Your client is nearby.", d: "Ads are concentrated in the area people can actually reach your business from." },
-      { t: "The message decides the sale.", d: "We work on the ad and also on what happens when they message you." },
+      { t: "Your calendar is the measure.", d: "We don't celebrate views or clicks. We celebrate days with no openings left." },
+      { t: "Your client lives nearby.", d: "We advertise where the people who can actually reach your door live." },
+      { t: "Every message is a person.", d: "We help you reply so the person who writes ends up booking." },
     ],
   },
   testimonials: {
