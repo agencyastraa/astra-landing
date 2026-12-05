@@ -243,11 +243,10 @@ const es = {
     t2: "nuestros clientes.",
     list: [
       {
-        quote: "Agenda de consultas llena con publicidad en Instagram y Facebook.",
-        photo: "",
+        quote: "Por primera vez en dos años tuve la agenda llena tres meses seguidos.",
+        photo: "/testimonial-daniela.jpg",
         name: "Daniela Rebollo",
         role: "Nutrióloga · Programa Reconecta · México",
-        result: "Resultado",
       },
       {
         quote: "Antes de Astra invertíamos $10K al mes sin saber qué funcionaba. En 60 días pasamos el millón de dólares de ingresos mensuales. Solo la claridad ya valió la pena.",
@@ -554,11 +553,10 @@ const en: Dict = {
     t2: "clients say.",
     list: [
       {
-        quote: "Consultation calendar fully booked through Instagram and Facebook ads.",
-        photo: "",
+        quote: "For the first time in two years, my calendar was fully booked three months in a row.",
+        photo: "/testimonial-daniela.jpg",
         name: "Daniela Rebollo",
         role: "Nutritionist · Reconecta program · Mexico",
-        result: "Result",
       },
       {
         quote: "Before Astra, we were spending $10K a month with no idea what was working. Within 60 days we crossed $1M in monthly revenue. The clarity alone was worth it.",

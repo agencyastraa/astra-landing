@@ -203,8 +203,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
             <div className={testimonials.length === 2 ? "grid2" : "grid3"}>
               {testimonials.map((t, i) => (
                 <figure className="card testi" key={t.name} data-reveal style={{ transitionDelay: `${i * 90}ms` }}>
-                  {/* Sin comillas cuando es un resultado contado por Astra y no una frase del cliente */}
-                  {"result" in t && t.result ? <div className="mono-k accent testi-result">{t.result}</div> : <div className="quote-mark">&ldquo;</div>}
+                  <div className="quote-mark">&ldquo;</div>
                   <blockquote>{t.quote}</blockquote>
                   <figcaption>
                     {t.photo ? (
