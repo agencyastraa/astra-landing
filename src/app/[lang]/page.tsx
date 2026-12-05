@@ -65,11 +65,17 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
                 <span className="dot" /> {d.hero.badge}
               </div>
               <h1 className="h1" data-reveal>
-                {d.hero.l1}
-                <br />
-                {d.hero.l2}
-                <br />
-                <em>{d.hero.l3}</em>
+                <span className="line">
+                  <span>{d.hero.l1}</span>
+                </span>
+                <span className="line">
+                  <span>{d.hero.l2}</span>
+                </span>
+                <span className="line">
+                  <span>
+                    <em>{d.hero.l3}</em>
+                  </span>
+                </span>
               </h1>
               <p className="hero-sub" data-reveal>
                 {d.hero.sub} <strong>{d.hero.subStrong}</strong>

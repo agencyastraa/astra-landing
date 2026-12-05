@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export type Case = {
   tab: string;
@@ -17,6 +17,31 @@ export type Case = {
   rows: { k: string; v: string; pending?: boolean }[];
   source?: string;
 };
+
+// Cuenta ascendente para cifras como "$1.12M", "+40%" o "38x". El texto sin números se muestra tal cual.
+function CountUp({ value }: { value: string }) {
+  const el = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const node = el.current;
+    const m = value.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+    if (!node || !m || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const [, pre, num, post] = m;
+    const target = parseFloat(num);
+    const decimals = (num.split(".")[1] || "").length;
+    let raf = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const p = Math.min((now - start) / 1100, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      node.textContent = pre + (target * eased).toFixed(decimals) + post;
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    node.textContent = pre + (0).toFixed(decimals) + post;
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return <span ref={el}>{value}</span>;
+}
 
 type Labels = { situation: string; before: string; did: string; results: string; pending: string };
 
@@ -100,12 +125,14 @@ export default function Cases({ cases, labels }: { cases: Case[]; labels: Labels
         </div>
         <div className="case-right">
           <div className="mono-k accent">{labels.results}</div>
-          <div className="case-big">{c.bigNum}</div>
+          <div className="case-big">
+            <CountUp value={c.bigNum} />
+          </div>
           <div className="case-big-label">{c.bigLabel}</div>
           <div className="case-metrics">
             {c.metrics.map((m) => (
               <div key={m.key}>
-                <div className="case-metric-v">{m.pending ? <Pending /> : m.val}</div>
+                <div className="case-metric-v">{m.pending ? <Pending /> : <CountUp value={m.val} />}</div>
                 <div className="case-metric-k">{m.key}</div>
               </div>
             ))}

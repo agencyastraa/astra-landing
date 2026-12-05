@@ -46,6 +46,27 @@ export default function Ambient() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
+    // Foco de luz y leve inclinación en las tarjetas, siguiendo el puntero
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    let lit: HTMLElement | null = null;
+    const onPointer = (e: PointerEvent) => {
+      const card = (e.target as HTMLElement).closest?.(".card, .glance-card, .glass") as HTMLElement | null;
+      if (lit && lit !== card) {
+        lit.style.removeProperty("--tx");
+        lit.style.removeProperty("--ty");
+      }
+      lit = card;
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--px", `${x * 100}%`);
+      card.style.setProperty("--py", `${y * 100}%`);
+      card.style.setProperty("--tx", String((x - 0.5) * 5));
+      card.style.setProperty("--ty", String((0.5 - y) * 5));
+    };
+    if (fine && !reduce) window.addEventListener("pointermove", onPointer, { passive: true });
+
     // Estrellas
     const c = canvas.current!;
     const ctx = c.getContext("2d")!;
@@ -94,6 +115,7 @@ export default function Ambient() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointermove", onPointer);
     };
   }, []);
 

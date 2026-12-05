@@ -50,6 +50,8 @@ const es = {
       week: "Esta semana",
       days: ["L", "M", "M", "J", "V", "S"],
       week7: ["L", "M", "M", "J", "V", "S", "D"],
+      toastLabel: "Nueva cita agendada",
+      toasts: ["Viernes · 3:30 p. m.", "Sábado · 11:00 a. m.", "Lunes · 9:30 a. m."],
     },
   },
   glance: [
@@ -364,6 +366,8 @@ const en: Dict = {
       week: "This week",
       days: ["M", "T", "W", "T", "F", "S"],
       week7: ["M", "T", "W", "T", "F", "S", "S"],
+      toastLabel: "New booking",
+      toasts: ["Friday · 3:30 PM", "Saturday · 11:00 AM", "Monday · 9:30 AM"],
     },
   },
   glance: [

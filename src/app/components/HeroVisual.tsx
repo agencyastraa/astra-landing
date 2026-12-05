@@ -12,6 +12,8 @@ type Mock = {
   week: string;
   days: string[];
   week7: string[];
+  toastLabel: string;
+  toasts: string[];
 };
 
 // Celdas reservadas de la agenda (día, franja)
@@ -115,6 +117,19 @@ export default function HeroVisual({ m }: { m: Mock }) {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Avisos de cita nueva, en ciclo */}
+        <div className="hv-layer hv-toast-wrap" style={{ ["--d" as string]: "190px" }}>
+          {m.toasts.map((t, i) => (
+            <div className="toast" key={t} style={{ animationDelay: `${2.5 + i * 3.2}s` }}>
+              <span className="tick">✓</span>
+              <span>
+                <span className="toast-k">{m.toastLabel}</span>
+                <span className="toast-v">{t}</span>
+              </span>
+            </div>
+          ))}
         </div>
 
         {/* Tarjeta: clientes nuevos */}
