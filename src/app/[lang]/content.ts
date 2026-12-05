@@ -1,3 +1,5 @@
+import type { Case } from "../components/Cases";
+
 export const locales = ["en", "es"] as const;
 export type Locale = (typeof locales)[number];
 export const hasLocale = (l: string): l is Locale => (locales as readonly string[]).includes(l);
@@ -14,10 +16,10 @@ const es = {
   wa: "Hola, vengo de la web de Astra y quiero una auditoría gratuita de mi publicidad.",
   nav: {
     links: [
-      { id: "problem", label: "Problema" },
-      { id: "channels", label: "Meta y Google" },
-      { id: "cases", label: "Clientes" },
+      { id: "cases", label: "Casos" },
+      { id: "services", label: "Por qué servicios" },
       { id: "why", label: "Por qué Astra" },
+      { id: "channels", label: "Meta y Google" },
       { id: "start", label: "Primer mes" },
       { id: "questions", label: "Preguntas" },
     ],
@@ -91,19 +93,154 @@ const es = {
     close: "La medida es la misma en los dos: cuántas citas nuevas entran cada día.",
   },
   cases: {
-    label: "Clientes",
-    t1: "Negocios con los que",
-    t2: "hemos trabajado.",
-    sub: "Spas, salones y negocios de salud. Entra a sus cuentas de Instagram y míralos por ti mismo.",
-    cta: "Ver en Instagram",
+    label: "Casos de éxito",
+    t1: "Negocios reales.",
+    t2: "Números reales.",
+    sub: "Resultados de clientes de Astra en estos años.",
+    situation: "La situación",
+    before: "Antes de Astra",
+    did: "Lo que hicimos",
+    results: "Resultados",
+    pending: "Dato pendiente",
     list: [
+      {
+        tab: "Daniela Rebollo",
+        industry: "Nutrición",
+        client: "Daniela Rebollo",
+        tag: "Nutrióloga · Programa Reconecta · México",
+        before:
+          "Daniela Rebollo es nutrióloga y tiene un programa propio para mujeres en perimenopausia y menopausia. Necesitaba llenar su agenda de consultas con pacientes interesadas en su programa.",
+        bigNum: "Agenda llena",
+        bigLabel: "Consultas agendadas con publicidad en Instagram y Facebook",
+        metrics: [
+          { val: "Guía", key: "Gratuita, para captar interesadas" },
+          { val: "Llamada", key: "Agendada desde la página de venta" },
+        ],
+        rows: [
+          { k: "Embudo", v: "Guía en PDF → llamada agendada" },
+          { k: "Canal", v: "Instagram y Facebook" },
+          { k: "Industria", v: "Salud y nutrición" },
+        ],
+      },
+      {
+        tab: "IDACA",
+        industry: "Diagnóstico médico",
+        client: "IDACA",
+        tag: "Imágenes de diagnóstico · 9 sedes",
+        before:
+          "IDACA facturaba $809K al mes entre 9 sedes, pero no sabía cuáles traían los ingresos. El presupuesto se repartía igual entre todas, nada se movía y llevaban 6 meses sin crecer, pagando reportes de clics e impresiones que no decían nada útil.",
+        bigNum: "$1.12M",
+        bigLabel: "Ingresos mensuales en 90 días, desde $809K",
+        metrics: [
+          { val: "+38%", key: "Crecimiento de ingresos" },
+          { val: "Día 60", key: "Superaron $1M al mes" },
+        ],
+        rows: [
+          { k: "Inversión", v: "$10K → $14K al mes" },
+          { k: "Plazo", v: "90 días" },
+          { k: "Canal", v: "Instagram y Facebook" },
+        ],
+      },
+      {
+        tab: "Brian Importa",
+        industry: "Servicios",
+        client: "Brian Importa",
+        tag: "Importación China → Venezuela · Puerta a puerta",
+        before:
+          "Brian Importa ya tenía campañas activas cuando llegó a Astra. El objetivo era que la publicidad trajera más ventas en todos sus servicios.",
+        bigNum: "+40%",
+        bigLabel: "Ventas en todos sus servicios, como mínimo",
+        metrics: [
+          { val: "+40%", key: "Aumento mínimo en ventas" },
+          { val: "Todos", key: "Los servicios que crecieron" },
+        ],
+        rows: [
+          { k: "Punto de partida", v: "Campañas ya activas" },
+          { k: "Servicio", v: "Importación puerta a puerta" },
+          { k: "Canal", v: "Instagram y Facebook" },
+        ],
+      },
+      {
+        tab: "Xcore.fit",
+        industry: "Software",
+        client: "Xcore.fit",
+        tag: "Software para gimnasios · 12 países",
+        before:
+          "Xcore.fit operaba en 12 países, pero casi todos sus clientes nuevos llegaban por referidos o por viajes del equipo de ventas. Crecía, pero dependía por completo del esfuerzo humano: si el equipo se detenía, se detenían las ventas.",
+        bigNum: "8–12",
+        bigLabel: "Gimnasios nuevos al mes, en varios países a la vez",
+        metrics: [
+          { val: "$5K", key: "Inversión mensual" },
+          { val: "12", key: "Países activos" },
+        ],
+        rows: [
+          { k: "Antes", v: "Referidos y viajes" },
+          { k: "Ahora", v: "Captación automática y calificación por chat" },
+          { k: "Modelo", v: "Suscripción mensual" },
+        ],
+      },
+      {
+        tab: "Tu Proyecto Fitness",
+        industry: "Gimnasios",
+        client: "Tu Proyecto Fitness",
+        tag: "Diseño de gimnasios · Alto valor · Latinoamérica",
+        before:
+          "Tu Proyecto Fitness tenía una oferta de alto valor, pero sus ventas dependían de referidos y del boca a boca. Ya había probado publicidad, pero los contactos que llegaban no estaban calificados y le hacían perder tiempo al equipo.",
+        bigNum: "38x",
+        bigLabel: "Retorno: $6K invertidos → $230K en ventas",
+        metrics: [
+          { val: "$200K+", key: "Valor de un solo cliente" },
+          { val: "2 meses", key: "Plazo" },
+        ],
+        rows: [
+          { k: "Inversión", v: "$6K en total" },
+          { k: "Canal", v: "Instagram y Facebook" },
+          { k: "Clave", v: "El diseño 3D como puerta de entrada" },
+        ],
+      },
+      {
+        tab: "OneTool",
+        industry: "Herramientas",
+        client: "OneTool",
+        tag: "Herramientas · Colombia",
+        before:
+          "OneTool hacía 25 pedidos al día y el costo por compra subía cada mes. El fundador manejaba los anuncios solo, sin saber qué funcionaba. Cada vez que subía el presupuesto, cada venta costaba más.",
+        bigNum: "70+",
+        bigLabel: "Pedidos diarios en 3.5 meses, desde 25",
+        metrics: [
+          { val: "50%", key: "Menos costo por venta" },
+          { val: "3.5 meses", key: "Plazo" },
+        ],
+        rows: [
+          { k: "Inversión", v: "$2,500 → $5,000 al mes" },
+          { k: "Ventas", v: "$4M → $8-9M COP por semana" },
+          { k: "Canal", v: "Instagram y Facebook" },
+        ],
+      },
+    ] as Case[],
+    logos: "Confían en Astra",
+  },
+  services: {
+    label: "Por qué servicios",
+    t1: "Trabajamos con muchos negocios.",
+    t2: "Nos quedamos con los de servicios.",
+    story: [
+      "En cinco años hemos manejado publicidad para tiendas en línea, software, importadoras, centros médicos y consultas de nutrición. Aprendimos de todos.",
+      "Con el tiempo nos dimos cuenta de dónde disfrutamos más el trabajo: en los negocios de servicios. Un spa, un salón o un consultorio no necesita millones de vistas. Necesita la agenda llena con personas de su zona, y eso se puede ver todos los días.",
+      "Por eso hoy nos enfocamos en ellos.",
+    ],
+    reasons: [
+      { t: "El resultado se ve en la agenda.", d: "No medimos vistas ni clics. Medimos citas agendadas." },
+      { t: "Tu cliente está cerca.", d: "Los anuncios se concentran en la zona desde donde alguien puede llegar a tu negocio." },
+      { t: "El mensaje decide la venta.", d: "Trabajamos el anuncio y también lo que pasa cuando te escriben." },
+    ],
+    clientsLabel: "Spas y salones con los que trabajamos hoy",
+    cta: "Ver en Instagram",
+    clients: [
       { name: "Cool Fashion Salon", type: "Salón de belleza", place: "Aurora, Illinois", handle: "cool_fashion_salon" },
       { name: "Restoration Spa 360", type: "Spa", place: "Saint Cloud, Florida", handle: "restorationspa360" },
       { name: "Onyx and Oak Spa", type: "Spa", place: "Round Rock, Texas", handle: "onyxandoak.spa" },
-      { name: "IDACA", type: "Diagnóstico por imágenes", place: "Venezuela", handle: "idaca_venezuela" },
-      { name: "Daniela Rebollo", type: "Nutrición", place: "México", handle: "danielarebollo.nut" },
     ],
-    logos: "Confían en Astra",
   },
   testimonials: {
     label: "Testimonios",
@@ -111,16 +248,17 @@ const es = {
     t2: "nuestros clientes.",
     list: [
       {
+        quote: "Aquí va el testimonio de Daniela, con sus palabras y su foto.",
+        photo: "",
+        name: "Daniela Rebollo",
+        role: "Nutrióloga · Programa Reconecta · México",
+        pending: true,
+      },
+      {
         quote: "Antes de Astra invertíamos $10K al mes sin saber qué funcionaba. En 60 días pasamos el millón de dólares de ingresos mensuales. Solo la claridad ya valió la pena.",
         photo: "/testimonial-idaca.png",
         name: "Leyse Orlando",
         role: "Gerente General · IDACA",
-      },
-      {
-        quote: "Pasamos de 35 pedidos al día a más de 100 en 75 días. Tuvimos que pausar porque nos quedamos sin inventario, un problema que nunca había tenido.",
-        photo: "/testimonial-onetool.png",
-        name: "Oswaldo Arias",
-        role: "CEO · OneTool · Colombia",
       },
       {
         quote: "Dependíamos por completo de los referidos. Ahora entran entre 8 y 12 gimnasios nuevos cada mes en 12 países, en automático.",
@@ -192,10 +330,10 @@ const en: Dict = {
   wa: "Hi, I came from Astra's website and I'd like a free audit of my ads.",
   nav: {
     links: [
-      { id: "problem", label: "Problem" },
-      { id: "channels", label: "Meta and Google" },
-      { id: "cases", label: "Clients" },
+      { id: "cases", label: "Results" },
+      { id: "services", label: "Why services" },
       { id: "why", label: "Why Astra" },
+      { id: "channels", label: "Meta and Google" },
       { id: "start", label: "First month" },
       { id: "questions", label: "FAQ" },
     ],
@@ -269,19 +407,154 @@ const en: Dict = {
     close: "The measure is the same on both: how many new bookings come in each day.",
   },
   cases: {
-    label: "Clients",
-    t1: "Businesses we've",
-    t2: "worked with.",
-    sub: "Spas, salons and health businesses. Open their Instagram accounts and see them for yourself.",
-    cta: "View on Instagram",
+    label: "Results",
+    t1: "Real businesses.",
+    t2: "Real numbers.",
+    sub: "Results from Astra clients over these years.",
+    situation: "The situation",
+    before: "Before Astra",
+    did: "What we did",
+    results: "Results",
+    pending: "Pending data",
     list: [
+      {
+        tab: "Daniela Rebollo",
+        industry: "Nutrition",
+        client: "Daniela Rebollo",
+        tag: "Nutritionist · Reconecta program · Mexico",
+        before:
+          "Daniela Rebollo is a nutritionist with her own program for women in perimenopause and menopause. She needed to fill her consultation calendar with patients interested in her program.",
+        bigNum: "Fully booked",
+        bigLabel: "Consultations booked through Instagram and Facebook ads",
+        metrics: [
+          { val: "Guide", key: "Free, to capture interested women" },
+          { val: "Call", key: "Booked from the sales page" },
+        ],
+        rows: [
+          { k: "Funnel", v: "PDF guide → booked call" },
+          { k: "Channel", v: "Instagram and Facebook" },
+          { k: "Industry", v: "Health and nutrition" },
+        ],
+      },
+      {
+        tab: "IDACA",
+        industry: "Medical imaging",
+        client: "IDACA",
+        tag: "Diagnostic imaging · 9 locations",
+        before:
+          "IDACA was making $809K a month across 9 locations, but had no idea which ones were driving revenue. Budget was split evenly, nothing moved, and growth had been flat for 6 months while they paid for reports full of clicks and impressions.",
+        bigNum: "$1.12M",
+        bigLabel: "Monthly revenue in 90 days, up from $809K",
+        metrics: [
+          { val: "+38%", key: "Revenue growth" },
+          { val: "Day 60", key: "Crossed $1M a month" },
+        ],
+        rows: [
+          { k: "Ad spend", v: "$10K → $14K/mo" },
+          { k: "Timeline", v: "90 days" },
+          { k: "Channel", v: "Instagram and Facebook" },
+        ],
+      },
+      {
+        tab: "Brian Importa",
+        industry: "Services",
+        client: "Brian Importa",
+        tag: "China → Venezuela imports · Door to door",
+        before:
+          "Brian Importa already had campaigns running when they came to Astra. The goal was to make the ads bring in more sales across every service.",
+        bigNum: "+40%",
+        bigLabel: "Sales across all services, at minimum",
+        metrics: [
+          { val: "+40%", key: "Minimum sales increase" },
+          { val: "All", key: "Services that grew" },
+        ],
+        rows: [
+          { k: "Starting point", v: "Campaigns already running" },
+          { k: "Service", v: "Door-to-door imports" },
+          { k: "Channel", v: "Instagram and Facebook" },
+        ],
+      },
+      {
+        tab: "Xcore.fit",
+        industry: "Software",
+        client: "Xcore.fit",
+        tag: "Gym software · 12 countries",
+        before:
+          "Xcore.fit operated in 12 countries, but almost every new client came from a referral or a sales trip. Growth was real, but fully dependent on human effort: if the team stopped, sales stopped.",
+        bigNum: "8–12",
+        bigLabel: "New gyms a month, across several countries at once",
+        metrics: [
+          { val: "$5K", key: "Monthly ad spend" },
+          { val: "12", key: "Active countries" },
+        ],
+        rows: [
+          { k: "Before", v: "Referrals and travel" },
+          { k: "Now", v: "Automated lead flow and chat qualification" },
+          { k: "Model", v: "Monthly subscription" },
+        ],
+      },
+      {
+        tab: "Tu Proyecto Fitness",
+        industry: "Gyms",
+        client: "Tu Proyecto Fitness",
+        tag: "Gym design · High ticket · Latin America",
+        before:
+          "Tu Proyecto Fitness had a strong high-ticket offer, but sales ran on referrals and word of mouth. They had tried ads before, but the leads weren't qualified and wasted the team's time.",
+        bigNum: "38x",
+        bigLabel: "Return: $6K spent → $230K in sales",
+        metrics: [
+          { val: "$200K+", key: "Value of a single client" },
+          { val: "2 months", key: "Timeline" },
+        ],
+        rows: [
+          { k: "Ad spend", v: "$6K total" },
+          { k: "Channel", v: "Instagram and Facebook" },
+          { k: "Key", v: "3D design as the entry point" },
+        ],
+      },
+      {
+        tab: "OneTool",
+        industry: "Tools",
+        client: "OneTool",
+        tag: "Tools · Colombia",
+        before:
+          "OneTool was doing 25 orders a day and the cost per purchase kept rising every month. The founder ran the ads alone with no clarity on what worked. Every budget increase made each sale more expensive.",
+        bigNum: "70+",
+        bigLabel: "Daily orders in 3.5 months, up from 25",
+        metrics: [
+          { val: "50%", key: "Lower cost per sale" },
+          { val: "3.5 mo", key: "Timeline" },
+        ],
+        rows: [
+          { k: "Ad spend", v: "$2,500 → $5,000/mo" },
+          { k: "Sales", v: "$4M → $8-9M COP per week" },
+          { k: "Channel", v: "Instagram and Facebook" },
+        ],
+      },
+    ],
+    logos: "Trusted by",
+  },
+  services: {
+    label: "Why services",
+    t1: "We've worked with many businesses.",
+    t2: "We chose service businesses.",
+    story: [
+      "In five years we've run ads for online stores, software, importers, medical centers and nutrition practices. We learned from all of them.",
+      "Over time we noticed where we enjoy the work most: service businesses. A spa, a salon or a practice doesn't need millions of views. It needs a full calendar with people from its area, and you can see that every single day.",
+      "That's why we focus on them today.",
+    ],
+    reasons: [
+      { t: "The result shows up on the calendar.", d: "We don't measure views or clicks. We measure booked appointments." },
+      { t: "Your client is nearby.", d: "Ads are concentrated in the area people can actually reach your business from." },
+      { t: "The message decides the sale.", d: "We work on the ad and also on what happens when they message you." },
+    ],
+    clientsLabel: "Spas and salons we work with today",
+    cta: "View on Instagram",
+    clients: [
       { name: "Cool Fashion Salon", type: "Hair salon", place: "Aurora, Illinois", handle: "cool_fashion_salon" },
       { name: "Restoration Spa 360", type: "Spa", place: "Saint Cloud, Florida", handle: "restorationspa360" },
       { name: "Onyx and Oak Spa", type: "Spa", place: "Round Rock, Texas", handle: "onyxandoak.spa" },
-      { name: "IDACA", type: "Diagnostic imaging", place: "Venezuela", handle: "idaca_venezuela" },
-      { name: "Daniela Rebollo", type: "Nutrition", place: "Mexico", handle: "danielarebollo.nut" },
     ],
-    logos: "Trusted by",
   },
   testimonials: {
     label: "Testimonials",
@@ -289,16 +562,17 @@ const en: Dict = {
     t2: "clients say.",
     list: [
       {
+        quote: "Daniela's testimonial goes here, in her own words and with her photo.",
+        photo: "",
+        name: "Daniela Rebollo",
+        role: "Nutritionist · Reconecta program · Mexico",
+        pending: true,
+      },
+      {
         quote: "Before Astra, we were spending $10K a month with no idea what was working. Within 60 days we crossed $1M in monthly revenue. The clarity alone was worth it.",
         photo: "/testimonial-idaca.png",
         name: "Leyse Orlando",
         role: "General Manager · IDACA",
-      },
-      {
-        quote: "We went from 35 orders a day to over 100 in 75 days. We had to pause because we ran out of inventory, a problem I'd never had before.",
-        photo: "/testimonial-onetool.png",
-        name: "Oswaldo Arias",
-        role: "CEO · OneTool · Colombia",
       },
       {
         quote: "We were completely dependent on referrals. Now we have 8 to 12 new gyms signing every month across 12 countries, on autopilot.",

@@ -3,6 +3,7 @@ import { dictionaries, hasLocale, waLink } from "./content";
 import Nav from "../components/Nav";
 import Ambient from "../components/Ambient";
 import HeroVisual from "../components/HeroVisual";
+import Cases from "../components/Cases";
 import { Icon } from "../components/Icons";
 
 const logos = [
@@ -141,39 +142,55 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
           </div>
         </section>
 
-        {/* CHANNELS */}
-        <section className="sec sec--deep" id="channels" data-act="channels">
+        {/* CASES */}
+        <section className="sec sec--deep" id="cases" data-act="cases">
           <div className="wrap">
-            <Head n="02" label={d.channels.label} t1={d.channels.t1} t2={d.channels.t2} sub={d.channels.sub} />
-            <div className="channels">
-              {d.channels.items.map((c, i) => (
-                <article className="card card-hover channel" key={c.k} data-reveal style={{ transitionDelay: `${i * 110}ms` }}>
-                  <div className="card-top">
-                    <span className="channel-k">{c.k}</span>
-                    <Icon name={channelIcons[i]} />
+            <Head n="02" label={d.cases.label} t1={d.cases.t1} t2={d.cases.t2} sub={d.cases.sub} />
+            <Cases cases={d.cases.list} labels={{ situation: d.cases.situation, before: d.cases.before, did: d.cases.did, results: d.cases.results, pending: d.cases.pending }} />
+          </div>
+          <div className="logos" data-reveal>
+            <div className="mono-k center">{d.cases.logos}</div>
+            <div className="logo-marquee">
+              <div className="logo-track">
+                {[...logos, ...logos].map((l, i) => (
+                  <div className="logo-chip" key={i}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={l.src} alt={l.alt} />
                   </div>
-                  <div className="mono-k accent">{c.t}</div>
-                  <p className="body">{c.d}</p>
-                  <ul className="ticks">
-                    {c.points.map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
+                ))}
+              </div>
             </div>
-            <p className="channels-close" data-reveal>
-              {d.channels.close}
-            </p>
           </div>
         </section>
 
-        {/* CLIENTS */}
-        <section className="sec sec--paper" id="cases" data-act="cases">
+        {/* WHY SERVICES */}
+        <section className="sec sec--paper" id="services" data-act="services">
           <div className="wrap">
-            <Head n="03" label={d.cases.label} t1={d.cases.t1} t2={d.cases.t2} sub={d.cases.sub} />
+            <div className="story">
+              <div>
+                <Head n="03" label={d.services.label} t1={d.services.t1} t2={d.services.t2} />
+                <div className="story-text" data-reveal>
+                  {d.services.story.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+              </div>
+              <Photo src="makeup" reveal />
+            </div>
+            <div className="grid3 reasons">
+              {d.services.reasons.map((r, i) => (
+                <article className="card card-hover" key={r.t} data-reveal style={{ transitionDelay: `${i * 90}ms` }}>
+                  <span className="num">{i + 1}</span>
+                  <h3 className="h3">{r.t}</h3>
+                  <p className="body">{r.d}</p>
+                </article>
+              ))}
+            </div>
+            <div className="eyebrow clients-label" data-reveal>
+              {d.services.clientsLabel}
+            </div>
             <div className="clients">
-              {d.cases.list.map((c, i) => (
+              {d.services.clients.map((c, i) => (
                 <a
                   className="card card-hover client"
                   key={c.handle}
@@ -189,7 +206,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
                   <span className="client-link">
                     <span className="client-handle">@{c.handle}</span>
                     <span className="client-cta">
-                      {d.cases.cta} <span className="arrow">↗</span>
+                      {d.services.cta} <span className="arrow">↗</span>
                     </span>
                   </span>
                 </a>
@@ -204,12 +221,16 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
             <Head n="04" label={d.testimonials.label} t1={d.testimonials.t1} t2={d.testimonials.t2} />
             <div className="grid3">
               {d.testimonials.list.map((t, i) => (
-                <figure className="card testi" key={t.name} data-reveal style={{ transitionDelay: `${i * 90}ms` }}>
+                <figure className={"pending" in t && t.pending ? "card testi testi--pending" : "card testi"} key={t.name} data-reveal style={{ transitionDelay: `${i * 90}ms` }}>
                   <div className="quote-mark">&ldquo;</div>
                   <blockquote>{t.quote}</blockquote>
                   <figcaption>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.photo} alt={t.name} />
+                    {t.photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={t.photo} alt={t.name} />
+                    ) : (
+                      <span className="testi-initials">{t.name.split(" ").map((w) => w[0]).join("")}</span>
+                    )}
                     <div>
                       <div className="testi-name">{t.name}</div>
                       <div className="testi-role">{t.role}</div>
@@ -217,19 +238,6 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
                   </figcaption>
                 </figure>
               ))}
-            </div>
-          </div>
-          <div className="logos" data-reveal>
-            <div className="mono-k center">{d.cases.logos}</div>
-            <div className="logo-marquee">
-              <div className="logo-track">
-                {[...logos, ...logos].map((l, i) => (
-                  <div className="logo-chip" key={i}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={l.src} alt={l.alt} />
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </section>
@@ -263,10 +271,37 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
           </div>
         </section>
 
+        {/* CHANNELS */}
+        <section className="sec sec--deep" id="channels" data-act="channels">
+          <div className="wrap">
+            <Head n="06" label={d.channels.label} t1={d.channels.t1} t2={d.channels.t2} sub={d.channels.sub} />
+            <div className="channels">
+              {d.channels.items.map((c, i) => (
+                <article className="card card-hover channel" key={c.k} data-reveal style={{ transitionDelay: `${i * 110}ms` }}>
+                  <div className="card-top">
+                    <span className="channel-k">{c.k}</span>
+                    <Icon name={channelIcons[i]} />
+                  </div>
+                  <div className="mono-k accent">{c.t}</div>
+                  <p className="body">{c.d}</p>
+                  <ul className="ticks">
+                    {c.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+            <p className="channels-close" data-reveal>
+              {d.channels.close}
+            </p>
+          </div>
+        </section>
+
         {/* FIRST MONTH */}
         <section className="sec sec--deep" id="start" data-act="start">
           <div className="wrap">
-            <Head n="06" label={d.start.label} t1={d.start.t1} t2={d.start.t2} sub={d.start.sub} />
+            <Head n="07" label={d.start.label} t1={d.start.t1} t2={d.start.t2} sub={d.start.sub} />
             <div className="grid4">
               {d.start.steps.map((s, i) => (
                 <article className="card card-hover step" key={s.t} data-reveal style={{ transitionDelay: `${i * 90}ms` }}>
@@ -295,7 +330,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         <section className="sec sec--paper" id="questions" data-act="questions">
           <div className="wrap faq-grid">
             <div className="faq-side">
-              <Head n="07" label={d.faq.label} t1={d.faq.t1} t2={d.faq.t2} />
+              <Head n="08" label={d.faq.label} t1={d.faq.t1} t2={d.faq.t2} />
               <Photo src="nail-polish" reveal />
             </div>
             <div className="faq" data-reveal>
