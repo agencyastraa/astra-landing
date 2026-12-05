@@ -5,19 +5,18 @@ export const hasLocale = (l: string): l is Locale => (locales as readonly string
 const WA = "17863652119";
 export const waLink = (text: string) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 
-import type { Case } from "../components/Cases";
-
 const es = {
   meta: {
     title: "Astra Agency | Más clientes para negocios de servicios",
     description:
-      "Publicidad en Instagram y Facebook para spas, med spas, salones, dentistas y negocios de servicios. Clientes de tu zona que te escriben listos para agendar.",
+      "Publicidad en Meta y Google para spas, med spas, salones, dentistas y negocios de servicios. Citas nuevas todos los días con clientes de tu zona.",
   },
   wa: "Hola, vengo de la web de Astra y quiero una auditoría gratuita de mi publicidad.",
   nav: {
     links: [
       { id: "problem", label: "Problema" },
-      { id: "cases", label: "Casos" },
+      { id: "channels", label: "Meta y Google" },
+      { id: "cases", label: "Clientes" },
       { id: "why", label: "Por qué Astra" },
       { id: "start", label: "Primer mes" },
       { id: "questions", label: "Preguntas" },
@@ -29,12 +28,12 @@ const es = {
     badge: "Agencia de publicidad para negocios de servicios",
     l1: "Más citas.",
     l2: "Más clientes.",
-    l3: "Todas las semanas.",
-    sub: "Publicidad en Instagram y Facebook para spas, med spas, salones, dentistas y negocios de servicios. Atraemos clientes de tu zona que te escriben",
+    l3: "Todos los días.",
+    sub: "Publicidad en Meta (Instagram y Facebook) y en Google para spas, med spas, salones, dentistas y negocios de servicios. Atraemos clientes de tu zona que te escriben",
     subStrong: "listos para agendar.",
     bullets: [
       { b: "Clientes de tu zona.", t: "Anuncios dirigidos solo a quien puede llegar a tu negocio." },
-      { b: "Medido en clientes, no en clics.", t: "Cada semana ves cuántos clientes llegaron y cuánto costó cada uno." },
+      { b: "Medido en citas, no en clics.", t: "Ves cuántas citas se agendan cada día y cuánto cuesta cada una." },
       { b: "Tu cuenta, a tu nombre.", t: "La cuenta publicitaria y los datos son tuyos, siempre." },
     ],
     cta: "Quiero más clientes",
@@ -45,14 +44,15 @@ const es = {
       chat3: "La de las 3:30, por favor",
       booked: "Agendada",
       agenda: "Agenda de la semana",
-      leads: "Clientes nuevos",
+      leads: "Citas por día",
       week: "Esta semana",
       days: ["L", "M", "M", "J", "V", "S"],
+      week7: ["L", "M", "M", "J", "V", "S", "D"],
     },
   },
   glance: [
     { k: "Experiencia", v: "5 años", d: "en marketing digital" },
-    { k: "Enfoque", v: "Clientes", d: "cada decisión se mide en citas y ventas" },
+    { k: "Objetivo", v: "Citas diarias", d: "una agenda con citas nuevas todos los días" },
     { k: "Comunicación", v: "24/7", d: "WhatsApp directo con tu equipo" },
     { k: "Revisión", v: "Semanal", d: "métricas y ajustes cada semana" },
   ],
@@ -69,129 +69,40 @@ const es = {
     ],
     close: "Astra corrige las tres: a quién le llega el anuncio, qué pasa con cada mensaje y cuánto te cuesta cada cliente.",
   },
+  channels: {
+    label: "Dónde anunciamos",
+    t1: "Meta y Google.",
+    t2: "Un objetivo: citas todos los días.",
+    sub: "Los dos canales hacen trabajos distintos. Los manejamos juntos y los medimos igual: por las citas que entran a tu agenda.",
+    items: [
+      {
+        k: "Meta",
+        t: "Instagram y Facebook",
+        d: "Para la persona de tu zona que todavía no te conoce. Ve tu servicio en un anuncio y te escribe por WhatsApp o Instagram para agendar.",
+        points: ["Anuncios de tu servicio, solo en tu zona", "Mensajes directos a tu WhatsApp", "Respuesta rápida para cerrar la cita"],
+      },
+      {
+        k: "Google",
+        t: "Búsqueda de Google",
+        d: "Para la persona que ya está buscando lo que ofreces. Escribe tu servicio y su ciudad, y tu negocio aparece en esa búsqueda con el botón para llamar o reservar.",
+        points: ["Búsquedas de tu servicio en tu ciudad", "Llamadas y reservas desde el anuncio", "Solo pagas cuando alguien hace clic"],
+      },
+    ],
+    close: "La medida es la misma en los dos: cuántas citas nuevas entran cada día.",
+  },
   cases: {
-    label: "Casos",
-    t1: "Spas y salones reales.",
-    t2: "Números de su propia cuenta.",
-    sub: "Primero, negocios como el tuyo. Cada cifra sale del administrador de anuncios del cliente, con su periodo.",
-    situation: "La situación",
-    before: "Punto de partida",
-    did: "Lo que hicimos",
-    results: "Resultados",
-    pending: "Dato pendiente",
+    label: "Clientes",
+    t1: "Negocios con los que",
+    t2: "hemos trabajado.",
+    sub: "Spas, salones y negocios de salud. Entra a sus cuentas de Instagram y míralos por ti mismo.",
+    cta: "Ver en Instagram",
     list: [
-      {
-        tab: "Cool Fashion",
-        industry: "Salón de belleza",
-        client: "Cool Fashion Hair Salon",
-        tag: "Salón de belleza · Color y tratamientos capilares",
-        before:
-          "Cool Fashion nunca había hecho publicidad. La cuenta empezó desde cero: sin historial, sin públicos y sin saber qué servicio le interesaba más a la gente de su zona.",
-        did: [
-          "Campañas de mensajes por servicio: primero repolarización, después color.",
-          "Anuncios en español y en inglés para medir qué público responde.",
-          "Promoción de color para diciembre, activa desde el día 1.",
-        ],
-        bigNum: "130",
-        bigLabel: "Conversaciones iniciadas desde los anuncios en 8 semanas, con una cuenta que partió de cero",
-        metrics: [
-          { val: "$5.96", key: "Costo promedio por conversación" },
-          { val: "", key: "Ventas atribuidas a los anuncios", pending: true },
-        ],
-        rows: [
-          { k: "Inversión en anuncios", v: "$774" },
-          { k: "Periodo", v: "9 oct al 5 dic de 2026" },
-          { k: "Canal", v: "Instagram y Facebook" },
-        ],
-        source: "Fuente: administrador de anuncios de Meta, cuenta del cliente.",
-      },
-      {
-        tab: "Restoration",
-        industry: "Spa",
-        client: "Restoration Spa 360",
-        tag: "Spa · Florida central, Estados Unidos",
-        before:
-          "Restoration Spa 360 atiende a personas de las zonas que rodean el spa. El trabajo empezó por ahí: que los anuncios lleguen solo a quien de verdad puede ir.",
-        did: [
-          "Campañas de mensajes dirigidas por zona: Kissimmee, Harmony, Narcoossee y Lake Nona.",
-          "Respuesta automática a cada mensaje, para que nadie quede sin atender.",
-          "Revisión de anuncios para decidir qué se mantiene y qué se prueba.",
-        ],
-        bigNum: "4 zonas",
-        bigLabel: "Anuncios dirigidos solo a las zonas desde donde un cliente puede llegar al spa",
-        metrics: [
-          { val: "", key: "Conversaciones desde los anuncios", pending: true },
-          { val: "", key: "Ventas atribuidas a los anuncios", pending: true },
-        ],
-        rows: [
-          { k: "Zonas", v: "Kissimmee, Harmony, Narcoossee, Lake Nona" },
-          { k: "Periodo", v: "", pending: true },
-          { k: "Canal", v: "Instagram y Facebook" },
-        ],
-      },
-      {
-        tab: "Onyx and Oak",
-        industry: "Spa",
-        client: "Onyx and Oak Spa",
-        tag: "Spa · Round Rock, Texas",
-        before:
-          "Onyx and Oak ya invertía en anuncios con formulario y venía de dos meses de ventas bajas. La decisión fue cambiar el camino: que la persona interesada le escriba directo al spa, en vez de dejar sus datos y esperar una llamada.",
-        did: [
-          "Cambio de campañas de formulario a campañas de mensajes por WhatsApp.",
-          "Campaña nueva armada con los anuncios que mejor habían funcionado en la cuenta.",
-        ],
-        bigNum: "111",
-        bigLabel: "Conversaciones por WhatsApp en los primeros 12 días de la campaña nueva",
-        metrics: [
-          { val: "$4.26", key: "Costo por conversación" },
-          { val: "", key: "Ventas atribuidas a los anuncios", pending: true },
-        ],
-        rows: [
-          { k: "Inversión en anuncios", v: "$473" },
-          { k: "Periodo", v: "23 nov al 5 dic de 2026" },
-          { k: "Canal", v: "WhatsApp desde Instagram y Facebook" },
-        ],
-        source: "Fuente: administrador de anuncios de Meta, cuenta del cliente.",
-      },
-      {
-        tab: "IDACA",
-        industry: "Diagnóstico médico",
-        client: "IDACA",
-        tag: "Imágenes de diagnóstico · 9 sedes",
-        before:
-          "IDACA facturaba $809K al mes entre 9 sedes, pero no sabía cuáles traían los ingresos. El presupuesto se repartía igual entre todas, nada se movía y llevaban 6 meses sin crecer, pagando reportes de clics e impresiones que no decían nada útil.",
-        bigNum: "$1.12M",
-        bigLabel: "Ingresos mensuales en 90 días, desde $809K",
-        metrics: [
-          { val: "+38%", key: "Crecimiento de ingresos" },
-          { val: "Día 60", key: "Superaron $1M al mes" },
-        ],
-        rows: [
-          { k: "Inversión", v: "$10K → $14K al mes" },
-          { k: "Plazo", v: "90 días" },
-          { k: "Canal", v: "Instagram y Facebook" },
-        ],
-      },
-      {
-        tab: "Daniela Rebollo",
-        industry: "Nutrición",
-        client: "Daniela Rebollo",
-        tag: "Nutrióloga · Programa Reconecta · México",
-        before:
-          "Daniela Rebollo es nutrióloga y tiene un programa propio para mujeres en perimenopausia y menopausia. Necesitaba llenar su agenda de consultas con pacientes interesadas en su programa.",
-        bigNum: "Agenda llena",
-        bigLabel: "Consultas agendadas con publicidad en Instagram y Facebook",
-        metrics: [
-          { val: "Guía", key: "Gratuita, para captar interesadas" },
-          { val: "Llamada", key: "Agendada desde la página de venta" },
-        ],
-        rows: [
-          { k: "Embudo", v: "Guía en PDF → llamada agendada" },
-          { k: "Canal", v: "Instagram y Facebook" },
-          { k: "Industria", v: "Salud y nutrición" },
-        ],
-      },
-    ] as Case[],
+      { name: "Cool Fashion Salon", type: "Salón de belleza", place: "Aurora, Illinois", handle: "cool_fashion_salon" },
+      { name: "Restoration Spa 360", type: "Spa", place: "Saint Cloud, Florida", handle: "restorationspa360" },
+      { name: "Onyx and Oak Spa", type: "Spa", place: "Round Rock, Texas", handle: "onyxandoak.spa" },
+      { name: "IDACA", type: "Diagnóstico por imágenes", place: "Venezuela", handle: "idaca_venezuela" },
+      { name: "Daniela Rebollo", type: "Nutrición", place: "México", handle: "danielarebollo.nut" },
+    ],
     logos: "Confían en Astra",
   },
   testimonials: {
@@ -251,6 +162,7 @@ const es = {
     t2: "seguro tienes.",
     list: [
       { q: "¿Trabajan con negocios que nunca han hecho publicidad?", a: "Sí. Empezamos midiendo qué servicio y qué anuncio traen clientes, y desde ahí crecemos con lo que funciona." },
+      { q: "¿Trabajan con Google además de Instagram y Facebook?", a: "Sí. Manejamos publicidad en Meta (Instagram y Facebook) y en Google. Según tu servicio y tu zona te decimos con cuál conviene empezar y cuándo sumar el otro." },
       { q: "¿Cuánto tengo que invertir en anuncios?", a: "Depende de tu servicio, tu ciudad y cuántos clientes quieres al mes. En la primera conversación te damos una cifra concreta para tu caso." },
       { q: "¿En cuánto tiempo veo resultados?", a: "Las campañas salen en las primeras 2 semanas y los primeros resultados se miden dentro de los primeros 30 días." },
       { q: "¿La cuenta publicitaria queda a mi nombre?", a: "Sí, siempre. La cuenta, los anuncios y los datos son tuyos. Si un día dejas de trabajar con nosotros, todo se queda contigo." },
@@ -275,13 +187,14 @@ const en: Dict = {
   meta: {
     title: "Astra Agency | More clients for service businesses",
     description:
-      "Instagram and Facebook ads for spas, med spas, salons, dentists and service businesses. People from your area who reach out ready to book.",
+      "Meta and Google ads for spas, med spas, salons, dentists and service businesses. New bookings every day from people in your area.",
   },
   wa: "Hi, I came from Astra's website and I'd like a free audit of my ads.",
   nav: {
     links: [
       { id: "problem", label: "Problem" },
-      { id: "cases", label: "Results" },
+      { id: "channels", label: "Meta and Google" },
+      { id: "cases", label: "Clients" },
       { id: "why", label: "Why Astra" },
       { id: "start", label: "First month" },
       { id: "questions", label: "FAQ" },
@@ -293,12 +206,12 @@ const en: Dict = {
     badge: "Ad agency for service businesses",
     l1: "More bookings.",
     l2: "More clients.",
-    l3: "Every week.",
-    sub: "Instagram and Facebook ads for spas, med spas, salons, dentists and service businesses. We bring in people from your area who reach out",
+    l3: "Every day.",
+    sub: "Meta (Instagram and Facebook) and Google ads for spas, med spas, salons, dentists and service businesses. We bring in people from your area who reach out",
     subStrong: "ready to book.",
     bullets: [
       { b: "Clients from your area.", t: "Ads shown only to people who can actually get to your business." },
-      { b: "Measured in clients, not clicks.", t: "Every week you see how many clients came in and what each one cost." },
+      { b: "Measured in bookings, not clicks.", t: "You see how many appointments get booked each day and what each one costs." },
       { b: "Your account, your name.", t: "The ad account and the data are yours, always." },
     ],
     cta: "I want more clients",
@@ -309,14 +222,15 @@ const en: Dict = {
       chat3: "3:30 please",
       booked: "Booked",
       agenda: "This week's calendar",
-      leads: "New clients",
+      leads: "Bookings per day",
       week: "This week",
       days: ["M", "T", "W", "T", "F", "S"],
+      week7: ["M", "T", "W", "T", "F", "S", "S"],
     },
   },
   glance: [
     { k: "Experience", v: "5 years", d: "in digital marketing" },
-    { k: "Focus", v: "Clients", d: "every decision measured in bookings and sales" },
+    { k: "Goal", v: "Daily bookings", d: "a calendar with new appointments every day" },
     { k: "Communication", v: "24/7", d: "direct WhatsApp with your team" },
     { k: "Review", v: "Weekly", d: "metrics and adjustments every week" },
   ],
@@ -333,128 +247,39 @@ const en: Dict = {
     ],
     close: "Astra fixes all three: who sees the ad, what happens with every message, and what each client costs you.",
   },
+  channels: {
+    label: "Where we advertise",
+    t1: "Meta and Google.",
+    t2: "One goal: bookings every day.",
+    sub: "The two channels do different jobs. We run them together and measure them the same way: by the appointments that land on your calendar.",
+    items: [
+      {
+        k: "Meta",
+        t: "Instagram and Facebook",
+        d: "For the person in your area who doesn't know you yet. They see your service in an ad and message you on WhatsApp or Instagram to book.",
+        points: ["Ads for your service, only in your area", "Messages straight to your WhatsApp", "Fast replies to lock in the appointment"],
+      },
+      {
+        k: "Google",
+        t: "Google Search",
+        d: "For the person already looking for what you offer. They type your service and their city, and your business shows up in that search with a button to call or book.",
+        points: ["Searches for your service in your city", "Calls and bookings straight from the ad", "You only pay when someone clicks"],
+      },
+    ],
+    close: "The measure is the same on both: how many new bookings come in each day.",
+  },
   cases: {
-    label: "Results",
-    t1: "Real spas and salons.",
-    t2: "Numbers from their own account.",
-    sub: "First, businesses like yours. Every figure comes from the client's ads manager, with its dates.",
-    situation: "The situation",
-    before: "Starting point",
-    did: "What we did",
-    results: "Results",
-    pending: "Pending data",
+    label: "Clients",
+    t1: "Businesses we've",
+    t2: "worked with.",
+    sub: "Spas, salons and health businesses. Open their Instagram accounts and see them for yourself.",
+    cta: "View on Instagram",
     list: [
-      {
-        tab: "Cool Fashion",
-        industry: "Hair salon",
-        client: "Cool Fashion Hair Salon",
-        tag: "Hair salon · Color and hair treatments",
-        before:
-          "Cool Fashion had never run ads. The account started from zero: no history, no audiences, and no idea which service people in the area cared about most.",
-        did: [
-          "Message campaigns by service: hair repolarization first, then color.",
-          "Ads in Spanish and in English to measure which audience responds.",
-          "December color promotion, live since day 1.",
-        ],
-        bigNum: "130",
-        bigLabel: "Conversations started from the ads in 8 weeks, on an account that began from zero",
-        metrics: [
-          { val: "$5.96", key: "Average cost per conversation" },
-          { val: "", key: "Sales attributed to the ads", pending: true },
-        ],
-        rows: [
-          { k: "Ad spend", v: "$774" },
-          { k: "Period", v: "Oct 9 to Dec 5, 2026" },
-          { k: "Channel", v: "Instagram and Facebook" },
-        ],
-        source: "Source: Meta ads manager, client's account.",
-      },
-      {
-        tab: "Restoration",
-        industry: "Spa",
-        client: "Restoration Spa 360",
-        tag: "Spa · Central Florida, United States",
-        before:
-          "Restoration Spa 360 serves people from the areas around the spa. The work started there: ads that only reach people who can actually get to it.",
-        did: [
-          "Message campaigns targeted by area: Kissimmee, Harmony, Narcoossee and Lake Nona.",
-          "Automatic reply to every message, so nobody is left unanswered.",
-          "Ad review to decide what stays and what gets tested next.",
-        ],
-        bigNum: "4 areas",
-        bigLabel: "Ads shown only in the areas a client can realistically come from",
-        metrics: [
-          { val: "", key: "Conversations from the ads", pending: true },
-          { val: "", key: "Sales attributed to the ads", pending: true },
-        ],
-        rows: [
-          { k: "Areas", v: "Kissimmee, Harmony, Narcoossee, Lake Nona" },
-          { k: "Period", v: "", pending: true },
-          { k: "Channel", v: "Instagram and Facebook" },
-        ],
-      },
-      {
-        tab: "Onyx and Oak",
-        industry: "Spa",
-        client: "Onyx and Oak Spa",
-        tag: "Spa · Round Rock, Texas",
-        before:
-          "Onyx and Oak was already running lead form ads and was coming off two months of low sales. The decision was to change the path: have interested people message the spa directly instead of leaving their details and waiting for a call.",
-        did: [
-          "Switched from lead form campaigns to WhatsApp message campaigns.",
-          "New campaign built from the ads that had performed best in the account.",
-        ],
-        bigNum: "111",
-        bigLabel: "WhatsApp conversations in the first 12 days of the new campaign",
-        metrics: [
-          { val: "$4.26", key: "Cost per conversation" },
-          { val: "", key: "Sales attributed to the ads", pending: true },
-        ],
-        rows: [
-          { k: "Ad spend", v: "$473" },
-          { k: "Period", v: "Nov 23 to Dec 5, 2026" },
-          { k: "Channel", v: "WhatsApp from Instagram and Facebook" },
-        ],
-        source: "Source: Meta ads manager, client's account.",
-      },
-      {
-        tab: "IDACA",
-        industry: "Medical imaging",
-        client: "IDACA",
-        tag: "Diagnostic imaging · 9 locations",
-        before:
-          "IDACA was making $809K a month across 9 locations, but had no idea which ones were driving revenue. Budget was split evenly, nothing moved, and growth had been flat for 6 months while they paid for reports full of clicks and impressions.",
-        bigNum: "$1.12M",
-        bigLabel: "Monthly revenue in 90 days, up from $809K",
-        metrics: [
-          { val: "+38%", key: "Revenue growth" },
-          { val: "Day 60", key: "Crossed $1M a month" },
-        ],
-        rows: [
-          { k: "Ad spend", v: "$10K → $14K/mo" },
-          { k: "Timeline", v: "90 days" },
-          { k: "Channel", v: "Instagram and Facebook" },
-        ],
-      },
-      {
-        tab: "Daniela Rebollo",
-        industry: "Nutrition",
-        client: "Daniela Rebollo",
-        tag: "Nutritionist · Reconecta program · Mexico",
-        before:
-          "Daniela Rebollo is a nutritionist with her own program for women in perimenopause and menopause. She needed to fill her consultation calendar with patients interested in her program.",
-        bigNum: "Fully booked",
-        bigLabel: "Consultations booked through Instagram and Facebook ads",
-        metrics: [
-          { val: "Guide", key: "Free, to capture interested women" },
-          { val: "Call", key: "Booked from the sales page" },
-        ],
-        rows: [
-          { k: "Funnel", v: "PDF guide → booked call" },
-          { k: "Channel", v: "Instagram and Facebook" },
-          { k: "Industry", v: "Health and nutrition" },
-        ],
-      },
+      { name: "Cool Fashion Salon", type: "Hair salon", place: "Aurora, Illinois", handle: "cool_fashion_salon" },
+      { name: "Restoration Spa 360", type: "Spa", place: "Saint Cloud, Florida", handle: "restorationspa360" },
+      { name: "Onyx and Oak Spa", type: "Spa", place: "Round Rock, Texas", handle: "onyxandoak.spa" },
+      { name: "IDACA", type: "Diagnostic imaging", place: "Venezuela", handle: "idaca_venezuela" },
+      { name: "Daniela Rebollo", type: "Nutrition", place: "Mexico", handle: "danielarebollo.nut" },
     ],
     logos: "Trusted by",
   },
@@ -515,6 +340,7 @@ const en: Dict = {
     t2: "probably have.",
     list: [
       { q: "Do you work with businesses that have never run ads?", a: "Yes. We start by measuring which service and which ad bring in clients, and we grow from what works." },
+      { q: "Do you run Google ads as well as Instagram and Facebook?", a: "Yes. We run ads on Meta (Instagram and Facebook) and on Google. Based on your service and your area, we tell you which one to start with and when to add the other." },
       { q: "How much do I need to spend on ads?", a: "It depends on your service, your city and how many clients you want each month. On our first conversation we give you a concrete number for your case." },
       { q: "How soon will I see results?", a: "Campaigns go live within the first 2 weeks, and first results are measured within the first 30 days." },
       { q: "Is the ad account in my name?", a: "Yes, always. The account, the ads and the data are yours. If you ever stop working with us, everything stays with you." },

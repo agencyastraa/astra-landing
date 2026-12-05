@@ -11,6 +11,7 @@ type Mock = {
   leads: string;
   week: string;
   days: string[];
+  week7: string[];
 };
 
 // Celdas reservadas de la agenda (día, franja)
@@ -124,8 +125,13 @@ export default function HeroVisual({ m }: { m: Mock }) {
               <span className="chip-up">▲</span>
             </div>
             <div className="bars">
-              {[28, 36, 33, 48, 55, 52, 68, 80, 92].map((h, i) => (
-                <span key={i} style={{ height: `${h}%`, animationDelay: `${0.9 + i * 0.07}s` }} />
+              {[46, 58, 52, 70, 88, 100, 64].map((h, i) => (
+                <span key={i} style={{ height: `${h}%`, animationDelay: `${0.9 + i * 0.08}s` }} />
+              ))}
+            </div>
+            <div className="bars-days">
+              {m.week7.map((dname, i) => (
+                <span key={i}>{dname}</span>
               ))}
             </div>
             <div className="chart-foot">
